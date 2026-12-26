@@ -1,0 +1,12 @@
+# Local development database only.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: planty
+      POSTGRES_PASSWORD: planty
+      POSTGRES_DB: planty
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["planty-db:/var/lib/postgresql/data"]
+volumes:
+  planty-db:
