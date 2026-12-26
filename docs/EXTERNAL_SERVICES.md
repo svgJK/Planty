@@ -26,3 +26,9 @@ Checked 26 December 2026. None is connected yet. Verify terms again before launc
 ## Plant data
 
 [Perenual's free tier](https://perenual.com/subscription-api-pricing) allows 100 requests a day and covers only species IDs 1 to 3000. That is too thin to depend on, so Planty will keep its own catalogue of common plants (Day 3), with a source cited for each entry. Toxicity stays "unknown" unless a reliable source says otherwise.
+
+## Testing with real services
+
+The development workspace used on Day 1 could not reach Pl@ntNet or Open-Meteo (blocked by its network policy). Live tests for them will run in GitHub Actions, with keys stored as repository secrets. Until such a run passes, those features are at most IMPLEMENTED, not VERIFIED.
+
+This repository is public. Never commit a key.
