@@ -16,7 +16,7 @@ Labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · VERIFIED · BLOC
 | Responsive navigation, eight sections | VERIFIED at 375, 820 and 1366px |
 | Health check, security headers, environment validation | VERIFIED |
 | Local database compose file | IMPLEMENTED, not run |
-| CI workflow | IMPLEMENTED, see the Actions tab for results |
+| CI workflow | VERIFIED: [first run passed](https://github.com/svgJK/Planty/actions/runs/51934859523) |
 
 ### Product features
 
