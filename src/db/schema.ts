@@ -24,6 +24,7 @@ export const journalKind = pgEnum("journal_kind", ["note", "milestone", "growth"
 export const postKind = pgEnum("post_kind", ["experience", "question", "tip"]);
 export const reportStatus = pgEnum("report_status", ["open", "dismissed", "actioned"]);
 export const shareRole = pgEnum("share_role", ["viewer", "caretaker", "editor"]);
+export const checkinTrend = pgEnum("checkin_trend", ["better", "same", "worse"]);
 
 /* ── Column helpers ──────────────────────────────────────── */
 const id = () => uuid("id").primaryKey().defaultRandom();
@@ -90,6 +91,7 @@ export const userPreferences = pgTable("user_preferences", {
   experience: experience("experience").notNull().default("beginner"),
   pushEnabled: boolean("push_enabled").notNull().default(false),
   reminderHour: integer("reminder_hour").notNull().default(9),
+  mutedTaskTypes: taskType("muted_task_types").array().notNull().default(sql`'{}'::task_type[]`),
   onboardedAt: ts("onboarded_at"),
   updatedAt: updatedAt(),
 }, (t) => [
@@ -98,8 +100,39 @@ export const userPreferences = pgTable("user_preferences", {
   check("longitude_range", sql`${t.longitude} between -180 and 180`),
 ]);
 
+/** What other people may see. Email is never part of it. */
+export const profiles = pgTable("profiles", {
+  userId: userRef().primaryKey(),
+  handle: text("handle").notNull().unique(),
+  bio: text("bio"),
+}, (t) => [
+  check("handle_format", sql`${t.handle} ~ '^[a-z0-9_]{3,30}$'`),
+  check("bio_length", sql`length(${t.bio}) <= 300`),
+]);
+
 /** Kept apart from preferences so no user-editable form can grant it. */
 export const moderators = pgTable("moderators", { userId: userRef().primaryKey(), createdAt: createdAt() });
+
+/* ── Uploaded images ─────────────────────────────────────── */
+/**
+ * Every upload, whether or not a plant exists yet. Posts, diagnoses and identifications
+ * reference (id, uploaded_by), so nobody can attach someone else's picture to them.
+ */
+export const images = pgTable("images", {
+  id: id(),
+  uploadedBy: text("uploaded_by").references(() => user.id, { onDelete: "set null" }),
+  storageKey: text("storage_key").notNull().unique(),
+  mime: text("mime").notNull(),
+  width: integer("width"),
+  height: integer("height"),
+  bytes: integer("bytes").notNull(),
+  createdAt: createdAt(),
+}, (t) => [
+  unique("images_id_uploader_uq").on(t.id, t.uploadedBy),
+  index("images_uploader_idx").on(t.uploadedBy),
+  check("image_type", sql`${t.mime} in ('image/jpeg', 'image/png', 'image/webp')`),
+  check("image_size", sql`${t.bytes} > 0`),
+]);
 
 /* ── Species, rooms, plants ──────────────────────────────── */
 export const plantSpecies = pgTable("plant_species", {
@@ -122,10 +155,17 @@ export const plantSpecies = pgTable("plant_species", {
   difficulty: experience("difficulty"),
   toxicityPets: toxicity("toxicity_pets").notNull().default("unknown"),
   toxicityNote: text("toxicity_note"),
+  matureHeightCm: integer("mature_height_cm"),
+  matureSpreadCm: integer("mature_spread_cm"),
   careNotes: text("care_notes"),
   sources: jsonb("sources").$type<{ title: string; url: string }[]>().notNull().default([]),
   createdAt: createdAt(),
-});
+}, (t) => [
+  check("species_light_order", sql`${t.lightMin} <= ${t.lightMax}`),
+  check("species_temp_order", sql`${t.tempMinC} <= ${t.tempMaxC}`),
+  check("species_humidity_range", sql`${t.humidityMin} between 0 and 100`),
+  check("species_positive", sql`${t.typicalDryDays} > 0 and ${t.fertilizeEveryDays} > 0 and ${t.matureHeightCm} > 0 and ${t.matureSpreadCm} > 0`),
+]);
 
 export const locations = pgTable("locations", {
   id: id(),
@@ -149,6 +189,9 @@ export const plants = pgTable("plants", {
   /** FK to (locations.id, locations.user_id) lives in a custom migration. */
   locationId: uuid("location_id"),
   nickname: text("nickname").notNull(),
+  /** Used when the species is not in the catalogue, e.g. a new identification. */
+  scientificName: text("scientific_name"),
+  commonName: text("common_name"),
   acquiredOn: date("acquired_on"),
   potDiameterCm: doublePrecision("pot_diameter_cm"),
   potHeightCm: doublePrecision("pot_height_cm"),
@@ -162,6 +205,8 @@ export const plants = pgTable("plants", {
   updatedAt: updatedAt(),
 }, (t) => [
   index("plants_owner_idx").on(t.ownerId),
+  index("plants_species_idx").on(t.speciesId),
+  index("plants_location_idx").on(t.locationId, t.ownerId),
   unique("plants_id_owner_uq").on(t.id, t.ownerId),
   check("nickname_not_blank", sql`length(trim(${t.nickname})) > 0`),
   check("pot_positive", sql`${t.potDiameterCm} > 0 and ${t.potHeightCm} > 0`),
@@ -170,15 +215,11 @@ export const plants = pgTable("plants", {
 export const plantPhotos = pgTable("plant_photos", {
   id: id(),
   plantId: uuid("plant_id").notNull().references(() => plants.id, { onDelete: "cascade" }),
-  uploadedBy: text("uploaded_by").references(() => user.id, { onDelete: "set null" }),
-  storageKey: text("storage_key").notNull().unique(),
-  mime: text("mime").notNull(),
-  width: integer("width"),
-  height: integer("height"),
-  bytes: integer("bytes").notNull(),
+  imageId: uuid("image_id").notNull().unique().references(() => images.id, { onDelete: "cascade" }),
   isCover: boolean("is_cover").notNull().default(false),
   takenAt: ts("taken_at").notNull().defaultNow(),
 }, (t) => [
+  unique("plant_photos_id_plant_uq").on(t.id, t.plantId),
   index("photos_plant_idx").on(t.plantId, t.takenAt),
   uniqueIndex("one_cover_per_plant").on(t.plantId).where(sql`${t.isCover}`),
 ]);
@@ -193,10 +234,15 @@ export const careSchedules = pgTable("care_schedules", {
   manualIntervalDays: integer("manual_interval_days"),
   /** Learned from postpones and soil reports; 1 = no correction. */
   adjustment: doublePrecision("adjustment").notNull().default(1),
+  /** Who normally does this; copied onto each new task. */
+  assigneeId: text("assignee_id").references(() => user.id, { onDelete: "set null" }),
   nextDueOn: date("next_due_on").notNull(),
   enabled: boolean("enabled").notNull().default(true),
   updatedAt: updatedAt(),
 }, (t) => [
+  unique("schedules_id_plant_uq").on(t.id, t.plantId),
+  index("schedules_plant_idx").on(t.plantId),
+  index("schedules_assignee_idx").on(t.assigneeId),
   uniqueIndex("one_schedule_per_type").on(t.plantId, t.type).where(sql`${t.type} <> 'custom'`),
   check("custom_needs_title", sql`${t.type} <> 'custom' or ${t.customTitle} is not null`),
   check("intervals_positive", sql`${t.computedIntervalDays} > 0 and ${t.manualIntervalDays} > 0`),
@@ -205,8 +251,8 @@ export const careSchedules = pgTable("care_schedules", {
 
 export const careTasks = pgTable("care_tasks", {
   id: id(),
-  scheduleId: uuid("schedule_id").notNull().references(() => careSchedules.id, { onDelete: "cascade" }),
-  plantId: uuid("plant_id").notNull().references(() => plants.id, { onDelete: "cascade" }),
+  scheduleId: uuid("schedule_id").notNull(),
+  plantId: uuid("plant_id").notNull(),
   type: taskType("type").notNull(),
   title: text("title").notNull(),
   dueOn: date("due_on").notNull(),
@@ -215,14 +261,20 @@ export const careTasks = pgTable("care_tasks", {
   assigneeId: text("assignee_id").references(() => user.id, { onDelete: "set null" }),
   createdAt: createdAt(),
 }, (t) => [
-  unique("task_once_per_due_date").on(t.scheduleId, t.dueOn),
+  // A task and its schedule must belong to the same plant.
+  foreignKey({ name: "tasks_schedule_same_plant_fk", columns: [t.scheduleId, t.plantId], foreignColumns: [careSchedules.id, careSchedules.plantId] }).onDelete("cascade"),
+  unique("tasks_id_plant_uq").on(t.id, t.plantId),
+  index("tasks_schedule_idx").on(t.scheduleId, t.plantId),
+  // Generation may run twice without piling up, and an early completion never collides.
+  uniqueIndex("one_pending_task_per_schedule").on(t.scheduleId).where(sql`${t.status} = 'pending'`),
   index("tasks_plant_status_idx").on(t.plantId, t.status, t.dueOn),
   index("tasks_assignee_idx").on(t.assigneeId, t.status),
 ]);
 
 export const taskCompletions = pgTable("task_completions", {
   id: id(),
-  taskId: uuid("task_id").references(() => careTasks.id, { onDelete: "set null" }),
+  /** FK to (care_tasks.id, care_tasks.plant_id) lives in a custom migration. */
+  taskId: uuid("task_id"),
   plantId: uuid("plant_id").notNull().references(() => plants.id, { onDelete: "cascade" }),
   type: taskType("type").notNull(),
   completedBy: text("completed_by").references(() => user.id, { onDelete: "set null" }),
@@ -231,6 +283,8 @@ export const taskCompletions = pgTable("task_completions", {
 }, (t) => [
   index("completions_plant_idx").on(t.plantId, t.completedAt),
   uniqueIndex("one_completion_per_task").on(t.taskId),
+  index("completions_task_idx").on(t.taskId, t.plantId),
+  index("completions_user_idx").on(t.completedBy),
 ]);
 
 export const soilObservations = pgTable("soil_observations", {
@@ -239,7 +293,7 @@ export const soilObservations = pgTable("soil_observations", {
   observedBy: text("observed_by").references(() => user.id, { onDelete: "set null" }),
   condition: soilCondition("condition").notNull(),
   observedAt: ts("observed_at").notNull().defaultNow(),
-}, (t) => [index("soil_plant_idx").on(t.plantId, t.observedAt)]);
+}, (t) => [index("soil_plant_idx").on(t.plantId, t.observedAt), index("soil_user_idx").on(t.observedBy)]);
 
 /* ── Notifications ───────────────────────────────────────── */
 export const notifications = pgTable("notifications", {
@@ -255,6 +309,7 @@ export const notifications = pgTable("notifications", {
 }, (t) => [
   unique("notification_dedupe").on(t.userId, t.dedupeKey),
   index("notifications_user_idx").on(t.userId, t.createdAt),
+  index("notifications_task_idx").on(t.taskId),
 ]);
 
 export const pushSubscriptions = pgTable("push_subscriptions", {
@@ -264,7 +319,7 @@ export const pushSubscriptions = pgTable("push_subscriptions", {
   p256dh: text("p256dh").notNull(),
   auth: text("auth").notNull(),
   createdAt: createdAt(),
-});
+}, (t) => [index("push_user_idx").on(t.userId)]);
 
 /* ── Light ───────────────────────────────────────────────── */
 export const lightReadings = pgTable("light_readings", {
@@ -276,6 +331,8 @@ export const lightReadings = pgTable("light_readings", {
   level: lightLevel("level").notNull(),
   takenAt: ts("taken_at").notNull().defaultNow(),
 }, (t) => [
+  index("light_location_idx").on(t.locationId, t.takenAt),
+  index("light_user_idx").on(t.userId),
   // Only a real sensor may record a lux figure.
   check("lux_only_from_sensor", sql`(${t.source} = 'sensor' and ${t.lux} is not null and ${t.lux} >= 0) or (${t.source} <> 'sensor' and ${t.lux} is null)`),
 ]);
@@ -286,11 +343,51 @@ export const diagnoses = pgTable("diagnoses", {
   userId: userRef(),
   plantId: uuid("plant_id").references(() => plants.id, { onDelete: "cascade" }),
   symptoms: text("symptoms").notNull(),
-  photoId: uuid("photo_id").references(() => plantPhotos.id, { onDelete: "set null" }),
   provider: text("provider").notNull(),
   status: diagnosisStatus("status").notNull().default("open"),
   createdAt: createdAt(),
-}, (t) => [index("diagnoses_user_idx").on(t.userId, t.createdAt)]);
+}, (t) => [
+  unique("diagnoses_id_user_uq").on(t.id, t.userId),
+  index("diagnoses_user_idx").on(t.userId, t.createdAt),
+  index("diagnoses_plant_idx").on(t.plantId),
+]);
+
+export const diagnosisImages = pgTable("diagnosis_images", {
+  diagnosisId: uuid("diagnosis_id").notNull(),
+  imageId: uuid("image_id").notNull(),
+  userId: text("user_id").notNull(),
+}, (t) => [
+  primaryKey({ columns: [t.diagnosisId, t.imageId] }),
+  foreignKey({ name: "diagnosis_images_diagnosis_fk", columns: [t.diagnosisId, t.userId], foreignColumns: [diagnoses.id, diagnoses.userId] }).onDelete("cascade"),
+  foreignKey({ name: "diagnosis_images_own_image_fk", columns: [t.imageId, t.userId], foreignColumns: [images.id, images.uploadedBy] }).onDelete("cascade"),
+  index("diagnosis_images_diagnosis_idx").on(t.diagnosisId, t.userId),
+  index("diagnosis_images_image_idx").on(t.imageId, t.userId),
+]);
+
+/** Follow-ups that show whether a treated plant is recovering. */
+export const diagnosisCheckins = pgTable("diagnosis_checkins", {
+  id: id(),
+  diagnosisId: uuid("diagnosis_id").notNull().references(() => diagnoses.id, { onDelete: "cascade" }),
+  authorId: text("author_id").references(() => user.id, { onDelete: "set null" }),
+  trend: checkinTrend("trend").notNull(),
+  note: text("note"),
+  createdAt: createdAt(),
+}, (t) => [index("checkins_diagnosis_idx").on(t.diagnosisId, t.createdAt), index("checkins_author_idx").on(t.authorId)]);
+
+/** Each identification request, kept for the user's history and the shared daily quota. */
+export const identifications = pgTable("identifications", {
+  id: id(),
+  userId: userRef(),
+  imageId: uuid("image_id").notNull(),
+  provider: text("provider").notNull(),
+  results: jsonb("results").$type<{ scientificName: string; commonNames: string[]; score: number }[]>().notNull(),
+  chosenName: text("chosen_name"),
+  createdAt: createdAt(),
+}, (t) => [
+  foreignKey({ name: "identifications_own_image_fk", columns: [t.imageId, t.userId], foreignColumns: [images.id, images.uploadedBy] }).onDelete("cascade"),
+  index("identifications_user_idx").on(t.userId, t.createdAt),
+  index("identifications_image_idx").on(t.imageId, t.userId),
+]);
 
 export const diagnosisFindings = pgTable("diagnosis_findings", {
   id: id(),
@@ -329,10 +426,15 @@ export const journalEntries = pgTable("journal_entries", {
   kind: journalKind("kind").notNull(),
   body: text("body"),
   heightCm: doublePrecision("height_cm"),
-  photoId: uuid("photo_id").references(() => plantPhotos.id, { onDelete: "set null" }),
+  /** FK to (plant_photos.id, plant_photos.plant_id) lives in a custom migration. */
+  photoId: uuid("photo_id"),
   occurredOn: date("occurred_on").notNull(),
   createdAt: createdAt(),
-}, (t) => [index("journal_plant_idx").on(t.plantId, t.occurredOn)]);
+}, (t) => [
+  index("journal_plant_idx").on(t.plantId, t.occurredOn),
+  index("journal_photo_idx").on(t.photoId, t.plantId),
+  index("journal_author_idx").on(t.authorId),
+]);
 
 /* ── Community ───────────────────────────────────────────── */
 export const posts = pgTable("posts", {
@@ -344,18 +446,24 @@ export const posts = pgTable("posts", {
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 }, (t) => [
+  unique("posts_id_author_uq").on(t.id, t.authorId),
   index("posts_feed_idx").on(t.createdAt),
   index("posts_author_idx").on(t.authorId),
   check("post_length", sql`length(trim(${t.body})) between 1 and 5000`),
 ]);
 
 export const postPhotos = pgTable("post_photos", {
-  id: id(),
-  postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
-  storageKey: text("storage_key").notNull().unique(),
-  mime: text("mime").notNull(),
-  bytes: integer("bytes").notNull(),
-});
+  postId: uuid("post_id").notNull(),
+  imageId: uuid("image_id").notNull(),
+  authorId: text("author_id").notNull(),
+  position: integer("position").notNull().default(0),
+}, (t) => [
+  primaryKey({ columns: [t.postId, t.imageId] }),
+  foreignKey({ name: "post_photos_post_fk", columns: [t.postId, t.authorId], foreignColumns: [posts.id, posts.authorId] }).onDelete("cascade"),
+  foreignKey({ name: "post_photos_own_image_fk", columns: [t.imageId, t.authorId], foreignColumns: [images.id, images.uploadedBy] }).onDelete("cascade"),
+  index("post_photos_post_idx").on(t.postId, t.authorId),
+  index("post_photos_image_idx").on(t.imageId, t.authorId),
+]);
 
 export const comments = pgTable("comments", {
   id: id(),
@@ -366,6 +474,7 @@ export const comments = pgTable("comments", {
   createdAt: createdAt(),
 }, (t) => [
   index("comments_post_idx").on(t.postId, t.createdAt),
+  index("comments_author_idx").on(t.authorId),
   check("comment_length", sql`length(trim(${t.body})) between 1 and 2000`),
 ]);
 
@@ -373,7 +482,7 @@ export const likes = pgTable("likes", {
   userId: userRef(),
   postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
   createdAt: createdAt(),
-}, (t) => [primaryKey({ columns: [t.userId, t.postId] })]);
+}, (t) => [primaryKey({ columns: [t.userId, t.postId] }), index("likes_post_idx").on(t.postId)]);
 
 export const follows = pgTable("follows", {
   followerId: userRef("follower_id"),
@@ -381,6 +490,7 @@ export const follows = pgTable("follows", {
   createdAt: createdAt(),
 }, (t) => [
   primaryKey({ columns: [t.followerId, t.followeeId] }),
+  index("follows_followee_idx").on(t.followeeId),
   check("no_self_follow", sql`${t.followerId} <> ${t.followeeId}`),
 ]);
 
@@ -391,8 +501,13 @@ export const reports = pgTable("reports", {
   commentId: uuid("comment_id").references(() => comments.id, { onDelete: "cascade" }),
   reason: text("reason").notNull(),
   status: reportStatus("status").notNull().default("open"),
+  resolvedBy: text("resolved_by").references(() => user.id, { onDelete: "set null" }),
+  resolvedAt: ts("resolved_at"),
   createdAt: createdAt(),
 }, (t) => [
+  index("reports_post_idx").on(t.postId),
+  index("reports_comment_idx").on(t.commentId),
+  index("reports_resolver_idx").on(t.resolvedBy),
   check("exactly_one_target", sql`num_nonnulls(${t.postId}, ${t.commentId}) = 1`),
   uniqueIndex("one_report_per_post").on(t.reporterId, t.postId),
   uniqueIndex("one_report_per_comment").on(t.reporterId, t.commentId),
@@ -404,10 +519,13 @@ export const collections = pgTable("collections", {
   ownerId: userRef("owner_id"),
   name: text("name").notNull(),
   includesAllPlants: boolean("includes_all_plants").notNull().default(false),
+  isPublic: boolean("is_public").notNull().default(false),
   createdAt: createdAt(),
 }, (t) => [
   unique("collections_id_owner_uq").on(t.id, t.ownerId),
   index("collections_owner_idx").on(t.ownerId),
+  // "Share everything with family" can never also mean "show everything to everyone".
+  check("public_is_hand_picked", sql`not (${t.isPublic} and ${t.includesAllPlants})`),
 ]);
 
 export const collectionPlants = pgTable("collection_plants", {
@@ -417,9 +535,10 @@ export const collectionPlants = pgTable("collection_plants", {
 }, (t) => [
   primaryKey({ columns: [t.collectionId, t.plantId] }),
   // Both sides must share one owner, so nobody can share a plant that is not theirs.
-  foreignKey({ columns: [t.collectionId, t.ownerId], foreignColumns: [collections.id, collections.ownerId] }).onDelete("cascade"),
-  foreignKey({ columns: [t.plantId, t.ownerId], foreignColumns: [plants.id, plants.ownerId] }).onDelete("cascade"),
-  index("collection_plants_plant_idx").on(t.plantId),
+  foreignKey({ name: "collection_plants_collection_owner_fk", columns: [t.collectionId, t.ownerId], foreignColumns: [collections.id, collections.ownerId] }).onDelete("cascade"),
+  foreignKey({ name: "collection_plants_plant_owner_fk", columns: [t.plantId, t.ownerId], foreignColumns: [plants.id, plants.ownerId] }).onDelete("cascade"),
+  index("collection_plants_collection_idx").on(t.collectionId, t.ownerId),
+  index("collection_plants_plant_idx").on(t.plantId, t.ownerId),
 ]);
 
 export const collectionMembers = pgTable("collection_members", {
@@ -435,10 +554,16 @@ export const invitations = pgTable("invitations", {
   email: text("email").notNull(),
   role: shareRole("role").notNull(),
   tokenHash: text("token_hash").notNull().unique(),
+  invitedBy: text("invited_by").references(() => user.id, { onDelete: "set null" }),
   expiresAt: ts("expires_at").notNull(),
   acceptedAt: ts("accepted_at"),
+  revokedAt: ts("revoked_at"),
   createdAt: createdAt(),
-});
+}, (t) => [
+  index("invitations_collection_idx").on(t.collectionId),
+  index("invitations_inviter_idx").on(t.invitedBy),
+  uniqueIndex("one_open_invitation").on(t.collectionId, sql`lower(${t.email})`).where(sql`${t.acceptedAt} is null and ${t.revokedAt} is null`),
+]);
 
 /* ── Guides ──────────────────────────────────────────────── */
 export const guides = pgTable("guides", {

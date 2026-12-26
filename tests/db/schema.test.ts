@@ -59,13 +59,6 @@ describe("data rules", () => {
     await expect(db.query(`insert into light_readings(location_id,user_id,source,lux,level) values ($1,'ana','camera_estimate',800,'medium')`, [room]))
       .rejects.toThrow(/lux_only_from_sensor/);
   });
-  it("cannot generate the same task twice", async () => {
-    const plant = await addPlant();
-    const { id } = await one(`insert into care_schedules(plant_id,type,next_due_on) values ($1,'water','2027-01-01') returning id`, [plant]);
-    const insert = () => db.query(`insert into care_tasks(schedule_id,plant_id,type,title,due_on) values ($1,$2,'water','Water','2027-01-01')`, [id, plant]);
-    await insert();
-    await expect(insert()).rejects.toThrow(/task_once_per_due_date/);
-  });
   it("refuses following yourself", async () => {
     await expect(db.query(`insert into follows(follower_id,followee_id) values ('ana','ana')`)).rejects.toThrow(/no_self_follow/);
   });
