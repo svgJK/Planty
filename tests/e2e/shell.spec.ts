@@ -42,3 +42,27 @@ test("security headers are sent", async ({ request }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["x-content-type-options"]).toBe("nosniff");
 });
+
+test("pages send a fresh script nonce and still run", async ({ page }, info) => {
+  const errors = watchErrors(page);
+  const first = (await page.goto("/"))!.headers()["content-security-policy"];
+  const second = (await page.reload())!.headers()["content-security-policy"];
+  expect(first).toContain("'nonce-");
+  expect(second).not.toEqual(first);
+  if (info.project.name === "mobile") {
+    // Opening the menu needs hydrated JavaScript.
+    await page.getByRole("button", { name: "More" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("install icons exist at their stated sizes", async ({ request }) => {
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  for (const icon of manifest.icons) {
+    const png = await (await request.get(icon.src)).body();
+    expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`).toBe(icon.sizes);
+  }
+});

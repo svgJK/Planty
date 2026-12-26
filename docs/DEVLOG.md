@@ -57,3 +57,20 @@ Labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · VERIFIED · BLOC
 ### Remaining and next
 
 Days 2 to 7 in [ROADMAP.md](ROADMAP.md). Tomorrow: accounts, onboarding, access rules, plants, photos and the dashboard.
+
+### Day 1, second pass (finished the morning of 27 December)
+
+A review of the first schema against the brief found real defects. Tests reproduced them before the fix.
+
+Fixed:
+- A task or completion could point at another person's plant.
+- Watering early could collide with the next task's due date.
+- Two pending tasks could pile up on one schedule.
+- 23 foreign keys had no index.
+- Deleting an account failed once posts had photos (caught by a new test).
+
+Added: tables for uploaded images, identification results, recovery check-ins and public profiles; a nonce-based content security policy; install icons; accessibility checks; CI actions pinned to current versions.
+
+The migrations were rebuilt from scratch. A database migrated from the first push must be dropped and migrated again.
+
+Tests: 41 unit and database tests and 30 browser checks pass.

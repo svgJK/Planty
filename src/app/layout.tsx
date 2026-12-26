@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#1f5a3a" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection(); // the CSP nonce needs a fresh render per request
   return (
     <html lang="en">
       <body className="antialiased">
