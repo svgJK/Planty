@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Design tokens. See docs/DESIGN_SYSTEM.md */
+@theme {
+  --color-paper: #f0ede3;
+  --color-surface: #fbfaf5;
+  --color-line: #dbd7c8;
+  --color-ink: #16261c;
+  --color-muted: #526357;
+  --color-leaf: #1f5a3a;
+  --color-leaf-dark: #143d27;
+  --color-sprout: #c9e29a;
+  --color-water: #1d668f;
+  --color-sun: #875809;
+  --color-danger: #9c372a;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(22 38 28 / 0.06), 0 8px 24px -16px rgb(22 38 28 / 0.25);
+}
+
+@layer base {
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; }
+}
+
+/* The signature shape: a nursery stake label, pointed at the top with a tie hole. */
+@layer components {
+  .plant-tag {
+    clip-path: polygon(50% 0, 100% 3.25rem, 100% 100%, 0 100%, 0 3.25rem);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    background: var(--color-surface);
+    padding: 4.5rem 1.5rem 1.75rem;
+    position: relative;
+  }
+  .plant-tag::before {
+    content: "";
+    position: absolute;
+    top: 2rem;
+    left: calc(50% - 0.55rem);
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    box-shadow: inset 0 1px 3px rgb(22 38 28 / 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
