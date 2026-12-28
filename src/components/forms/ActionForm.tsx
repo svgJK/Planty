@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { emptyState, type FormState } from "@/lib/forms";
+import { shrinkPhotos } from "@/lib/shrink-photos";
 import { button } from "@/components/ui/styles";
 import { Field, type FieldSpec } from "./Field";
 
@@ -28,7 +29,11 @@ function grouped(fields: FieldSpec[]) {
 }
 
 export function ActionForm({ action, fields, submit, variant = "primary", children }: Props) {
-  const [state, run, pending] = useActionState(action, emptyState);
+  const [state, run, pending] = useActionState(async (previous: FormState, data: FormData): Promise<FormState> => {
+    const tooBig = await shrinkPhotos(data);
+    if (tooBig) return { attempt: previous.attempt + 1, errors: { [tooBig]: "Photos can be at most 8 MB" } };
+    return action(previous, data);
+  }, emptyState);
   return (
     // Remounting on each attempt restores what was typed, selects included.
     <form key={state.attempt} action={run} className="space-y-4" noValidate>
