@@ -6,12 +6,16 @@ import { fromCm, lengthUnit, type Units } from "@/lib/units";
 type Plant = typeof plants.$inferSelect;
 const unset = { value: "", label: "Not sure" };
 
-export function plantFields(units: Units, rooms: { id: string; name: string }[], plant?: Plant): FieldSpec[] {
+type Choice = { id: string; label: string };
+
+export function plantFields(units: Units, rooms: { id: string; name: string }[], species: Choice[], plant?: Plant, chosen?: string): FieldSpec[] {
   const text = (v: string | null | undefined) => v ?? "";
   const length = (v: number | null | undefined) => (v === null || v === undefined ? "" : String(fromCm(v, units)));
   const u = lengthUnit(units);
   return [
     { name: "nickname", label: "Name", required: true, maxLength: 80, defaultValue: text(plant?.nickname), hint: "Whatever you call it." },
+    { name: "speciesId", label: "Plant type", type: "select", defaultValue: plant?.speciesId ?? chosen ?? "", hint: "Choosing one gives you care advice for it.",
+      options: [{ value: "", label: "Not in the list" }, ...species.map((s) => ({ value: s.id, label: s.label }))] },
     { name: "commonName", label: "Common name", maxLength: 120, defaultValue: text(plant?.commonName) },
     { name: "scientificName", label: "Scientific name", maxLength: 120, defaultValue: text(plant?.scientificName) },
     { name: "locationId", label: "Room", type: "select", defaultValue: text(plant?.locationId), options: [{ value: "", label: "No room" }, ...rooms.map((r) => ({ value: r.id, label: r.name }))] },

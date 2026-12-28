@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Agenda } from "@/components/care/Agenda";
 import { PlantCard } from "@/components/plants/PlantCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { button, card, link } from "@/components/ui/styles";
+import { getAgenda } from "@/server/care";
 import { listPlants } from "@/server/plants";
 import { getPreferences } from "@/server/preferences";
 import { listRooms } from "@/server/rooms";
@@ -12,7 +14,7 @@ export default async function Home() {
   if (!user) {
     return (
       <>
-        <PageHeader title="Your plants, looked after" intro="Keep each plant's details, photos and room in one place. Care schedules are still being built." />
+        <PageHeader title="Your plants, looked after" intro="Keep each plant's details, photos and room in one place. Planty works out when to check each one." />
         <section className="mx-auto max-w-sm text-center drop-shadow-md">
           <div className="plant-tag">
             <h2 className="text-2xl font-bold">Start your collection</h2>
@@ -27,7 +29,8 @@ export default async function Home() {
     );
   }
 
-  const [plants, rooms, preferences] = await Promise.all([listPlants(user.id), listRooms(user.id), getPreferences(user.id)]);
+  const [plants, rooms, preferences, agenda] = await Promise.all([listPlants(user.id), listRooms(user.id), getPreferences(user.id), getAgenda(user.id)]);
+  const due = agenda.tasks.filter((t) => t.due <= agenda.today);
   const unplaced = plants.filter((p) => !p.roomName).length;
   const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -42,6 +45,9 @@ export default async function Home() {
         <Link href="/plants/new" className={button.primary}>Add a plant</Link>
         <Link href="/plants/rooms" className={button.secondary}>Rooms</Link>
       </div>
+      <Agenda id="due" title="To do today" tasks={due.slice(0, 5)} />
+      {due.length > 5 ? <p className="mb-8"><Link href="/schedule" className={link}>See all {due.length} tasks</Link></p> : null}
+      {agenda.weather && due.length ? <p className="mb-8 text-sm text-muted">Weather data by <a className="underline" href="https://open-meteo.com/">Open-Meteo.com</a>.</p> : null}
       {plants.length ? (
         <section aria-labelledby="yours">
           <h2 id="yours" className="mb-4 text-2xl font-bold">Your plants</h2>
@@ -51,7 +57,6 @@ export default async function Home() {
           {plants.length > 6 ? <p className="mt-4"><Link href="/plants" className={link}>See all {plants.length}</Link></p> : null}
         </section>
       ) : null}
-      <p className="mt-8 text-muted">Care tasks will appear here once scheduling is built (development day 3).</p>
     </>
   );
 }

@@ -10,6 +10,8 @@ export const envSchema = z.object({
   UPLOAD_DIR: optional,
   MAIL_FROM: optional,
   PLANTNET_API_KEY: optional,
+  PLANTNET_API_URL: optional,
+  WEATHER_ENABLED: optional,
   ANTHROPIC_API_KEY: optional,
   ANTHROPIC_MODEL: optional,
   VAPID_SUBJECT: optional,

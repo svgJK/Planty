@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { drizzle } from "drizzle-orm/node-postgres";
 import { eq, inArray } from "drizzle-orm";
 import { beforeAll, afterAll, describe, expect, it } from "vitest";
 import { getDb } from "@/db";
@@ -8,7 +7,7 @@ import { plantSpecies, user } from "@/db/schema";
 import { addDays } from "@/lib/care";
 import { plantSchema } from "@/lib/validation";
 import { addSchedule, completeTask, getAgenda, getPlantCare, reportSoil, skipTask, snoozeTask, updateSchedule } from "@/server/care";
-import { createPlant } from "@/server/plants";
+import { createPlant, getPlant, updatePlant } from "@/server/plants";
 
 const ana = randomUUID(), ben = randomUUID();
 const now = new Date("2026-03-10T12:00:00Z"), today = "2026-03-10";
@@ -17,7 +16,7 @@ let monstera: string;
 
 beforeAll(async () => {
   process.env.WEATHER_ENABLED = "off";
-  await seedSpecies(drizzle(getDb().$client));
+  await seedSpecies(getDb());
   await getDb().insert(user).values([ana, ben].map((id) => ({ id, name: "Care", email: `${id}@test.local` })));
   [{ id: monstera }] = await getDb().select({ id: plantSpecies.id }).from(plantSpecies).where(eq(plantSpecies.slug, "monstera-deliciosa"));
 });
@@ -100,5 +99,16 @@ describe("care tasks", () => {
     expect((await water(id)).task).toBeNull();
     expect(await addSchedule(ana, id, { type: "custom", title: "Turn the pot", everyDays: 14 }, now)).toBe(true);
     expect((await careOf(id)).schedules.find((s) => s.type === "custom")).toMatchObject({ title: "Turn the pot", task: { due: addDays(today, 14) } });
+  });
+});
+
+describe("plant type", () => {
+  it("fills the names from the catalogue, and replaces them when the type changes", async () => {
+    const [aloe] = await getDb().select().from(plantSpecies).where(eq(plantSpecies.slug, "aloe-vera"));
+    const id = await newPlant("Typed");
+    expect((await getPlant(ana, id))!.plant).toMatchObject({ scientificName: "Monstera deliciosa", commonName: "Swiss cheese plant" });
+    const form = { nickname: "Typed", speciesId: aloe.id, commonName: "Swiss cheese plant", scientificName: "Monstera deliciosa" };
+    await updatePlant(ana, id, plantSchema.parse(form), "metric");
+    expect((await getPlant(ana, id))!.plant).toMatchObject({ scientificName: "Aloe vera", commonName: "Aloe" });
   });
 });

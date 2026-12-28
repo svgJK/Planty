@@ -45,25 +45,25 @@ function season(month: number, latitude: number | null | undefined): Factor | nu
 export function wateringEstimate(input: WateringInput) {
   const factors: Factor[] = [];
   const missing: string[] = [];
-  const use = (name: string, value: unknown, factor: () => Factor | null | undefined) => {
+  const need = (name: string, value: unknown, factor: () => Factor | null | undefined) => {
     if (value === null || value === undefined) return void missing.push(name);
     const found = factor();
     if (found) factors.push(found);
   };
   if (!input.dryDown) missing.push("species");
-  use("pot size", input.potDiameterCm, () => {
+  need("pot size", input.potDiameterCm, () => {
     const size = Math.min(1.6, Math.max(0.7, (input.potDiameterCm! / 15) ** 0.35));
     return Math.abs(size - 1) < 0.05 ? null : [size, size > 1 ? "Large pot" : "Small pot"];
   });
-  use("pot material", input.potMaterial, () => MATERIAL[input.potMaterial!]);
-  use("soil", input.soil, () => SOIL[input.soil!]);
-  use("drainage", input.hasDrainage, () => (input.hasDrainage ? null : [1.3, "No drainage holes"]));
-  use("light", input.light, () => LIGHT[input.light!]);
-  use("temperature", input.temperatureC, () => {
+  need("pot material", input.potMaterial, () => MATERIAL[input.potMaterial!]);
+  need("soil", input.soil, () => SOIL[input.soil!]);
+  need("drainage", input.hasDrainage, () => (input.hasDrainage ? null : [1.3, "No drainage holes"]));
+  need("light", input.light, () => LIGHT[input.light!]);
+  need("temperature", input.temperatureC, () => {
     const t = input.temperatureC!;
     return t >= 30 ? [0.8, "Hot"] : t > 25 ? [0.9, "Warm"] : t < 18 ? [1.2, "Cool"] : null;
   });
-  use("humidity", input.humidity, () => (input.humidity! < 35 ? [0.85, "Dry air"] : input.humidity! > 65 ? [1.15, "Humid air"] : null));
+  need("humidity", input.humidity, () => (input.humidity! < 35 ? [0.85, "Dry air"] : input.humidity! > 65 ? [1.15, "Humid air"] : null));
   const rest = [input.maturity ? MATURITY[input.maturity] : null, season(input.month, input.latitude)];
   for (const f of rest) if (f) factors.push(f);
 

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addPhotoAction, coverAction, deletePlantAction, removePhotoAction } from "@/app/plants/actions";
+import { CarePanel } from "@/components/care/CarePanel";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { button, card, link } from "@/components/ui/styles";
 import { LABELS } from "@/lib/labels";
 import { fromCm, lengthUnit } from "@/lib/units";
 import { can } from "@/server/access";
+import { getPlantCare } from "@/server/care";
 import { getPlant } from "@/server/plants";
 import { getPreferences } from "@/server/preferences";
 import { requireUser } from "@/server/session";
@@ -19,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!found) notFound();
   const { plant, roomName, photos, role } = found;
   const { units, timezone } = await getPreferences(user.id);
+  const care = await getPlantCare(user.id, plant.id);
   const length = (cm: number | null) => (cm === null ? null : `${fromCm(cm, units)} ${lengthUnit(units)}`);
   const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: timezone });
   const facts: [string, string | null][] = [
@@ -54,10 +57,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {editable ? <p className="mt-4"><Link href={`/plants/${plant.id}/edit`} className={button.secondary}>Edit details</Link></p> : null}
         </section>
 
-        <section className={card} aria-labelledby="care">
-          <h2 id="care" className="mb-2 text-xl font-semibold">Care</h2>
-          <p className="text-muted">Care requirements and schedules are not built yet. They are scheduled for development day 3.</p>
-        </section>
+        {care ? <CarePanel plantId={plant.id} care={care} units={units} /> : null}
 
         <section className={card} aria-labelledby="photos">
           <h2 id="photos" className="mb-3 text-xl font-semibold">Photos</h2>

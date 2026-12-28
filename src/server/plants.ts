@@ -74,9 +74,15 @@ export async function createPlant(userId: string, input: PlantInput, units: Unit
 
 export async function updatePlant(userId: string, plantId: string, input: PlantInput, units: Units): Promise<"ok" | "not_found" | "bad_room"> {
   if (!can(await getPlantRole(userId, plantId), "edit")) return "not_found";
-  const [plant] = await getDb().select({ ownerId: plants.ownerId }).from(plants).where(eq(plants.id, plantId));
+  const [plant] = await getDb().select({ ownerId: plants.ownerId, speciesId: plants.speciesId, commonName: plants.commonName, scientificName: plants.scientificName })
+    .from(plants).where(eq(plants.id, plantId));
   if (!(await roomBelongsTo(plant.ownerId, input.locationId))) return "bad_room";
-  await getDb().update(plants).set(columns(await withSpecies(input), units)).where(eq(plants.id, plantId));
+  // Changing the plant type replaces the old type's names, unless the person typed new ones.
+  const changed = input.speciesId && input.speciesId !== plant.speciesId;
+  const named = changed
+    ? { ...input, commonName: input.commonName === plant.commonName ? null : input.commonName, scientificName: input.scientificName === plant.scientificName ? null : input.scientificName }
+    : input;
+  await getDb().update(plants).set(columns(await withSpecies(named), units)).where(eq(plants.id, plantId));
   return "ok";
 }
 
