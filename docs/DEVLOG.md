@@ -117,6 +117,7 @@ Care logic and tasks (Day 3), identification (Day 3), Dr. Planty, guides and rec
 - 57 unit and database tests: pass.
 - 38 browser checks: pass, 4 skipped on purpose (password reset and the settings buttons run at desktop size only).
 - Production build passes. Dependency audit: no known vulnerabilities.
+- CI on a fresh database: [passed](https://github.com/svgJK/Planty/actions/runs/52194303763).
 
 ### Limitations
 
