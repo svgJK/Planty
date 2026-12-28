@@ -1,0 +1,463 @@
+[
+ {
+  "slug": "monstera-deliciosa",
+  "scientificName": "Monstera deliciosa",
+  "commonNames": [
+   "Swiss cheese plant",
+   "Split-leaf philodendron",
+   "Monstera"
+  ],
+  "family": "Araceae",
+  "category": "foliage",
+  "description": "A climbing aroid from Mexico and Panama with large leaves that develop holes and splits.",
+  "lightMin": "medium",
+  "lightMax": "bright_indirect",
+  "dryDown": "top_dry",
+  "soil": "all_purpose",
+  "tempMinC": 16,
+  "tempMaxC": 29,
+  "matureHeightCm": 244,
+  "matureSpreadCm": null,
+  "difficulty": "intermediate",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Chewing it can burn the mouth and cause drooling and vomiting.",
+  "careNotes": "Water thoroughly, then let the top quarter to third of the pot dry. Give it a sturdy support and wipe the leaves.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Monstera deliciosa",
+    "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/common-name/split-leaf-philodendron/"
+   }
+  ]
+ },
+ {
+  "slug": "epipremnum-aureum",
+  "scientificName": "Epipremnum aureum",
+  "commonNames": [
+   "Golden pothos",
+   "Devil's ivy",
+   "Pothos"
+  ],
+  "family": "Araceae",
+  "category": "foliage",
+  "description": "A fast, forgiving trailing vine that copes with long spells of low light.",
+  "lightMin": "low",
+  "lightMax": "bright_indirect",
+  "dryDown": "half_dry",
+  "soil": "all_purpose",
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Can cause mouth swelling, drooling and vomiting.",
+  "careNotes": "Let the mix dry out between waterings. Rest feeding during winter dormancy.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Epipremnum aureum",
+    "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+   }
+  ]
+ },
+ {
+  "slug": "dracaena-trifasciata",
+  "scientificName": "Dracaena trifasciata",
+  "commonNames": [
+   "Snake plant",
+   "Mother-in-law's tongue"
+  ],
+  "family": "Asparagaceae",
+  "category": "succulent",
+  "description": "Stiff upright leaves and very high tolerance of neglect and dim rooms.",
+  "lightMin": "low",
+  "lightMax": "direct",
+  "dryDown": "fully_dry",
+  "soil": null,
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Cats may vomit, drool or have diarrhoea.",
+  "careNotes": "Let the soil dry between waterings, and water only every month or two in winter. Wet soil rots the roots.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Dracaena trifasciata",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+   }
+  ]
+ },
+ {
+  "slug": "zamioculcas-zamiifolia",
+  "scientificName": "Zamioculcas zamiifolia",
+  "commonNames": [
+   "ZZ plant",
+   "Zanzibar gem"
+  ],
+  "family": "Araceae",
+  "category": "succulent",
+  "description": "Glossy, drought-tolerant stems that suit low light and forgetful watering.",
+  "lightMin": "low",
+  "lightMax": "bright_indirect",
+  "dryDown": "fully_dry",
+  "soil": "all_purpose",
+  "tempMinC": 16,
+  "tempMaxC": null,
+  "matureHeightCm": 122,
+  "matureSpreadCm": 122,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Eating the leaves can cause vomiting and diarrhoea.",
+  "careNotes": "Water only when the soil has dried completely. Keep it out of direct sun, which scorches the leaves.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Zamioculcas zamiifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+   }
+  ]
+ },
+ {
+  "slug": "chlorophytum-comosum",
+  "scientificName": "Chlorophytum comosum",
+  "commonNames": [
+   "Spider plant",
+   "Ribbon plant"
+  ],
+  "family": "Asparagaceae",
+  "category": "foliage",
+  "description": "Arching grassy leaves that send out baby plantlets.",
+  "lightMin": "low",
+  "lightMax": "medium",
+  "dryDown": "top_dry",
+  "soil": "all_purpose",
+  "tempMinC": 7,
+  "tempMaxC": null,
+  "matureHeightCm": 46,
+  "matureSpreadCm": null,
+  "difficulty": "intermediate",
+  "toxicityPets": "non_toxic",
+  "toxicityNote": "Listed as non-toxic to cats and dogs.",
+  "careNotes": "Likes moist soil but survives a dry spell. Tap water with chlorine or fluoride can brown the tips.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Chlorophytum comosum",
+    "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+   }
+  ]
+ },
+ {
+  "slug": "spathiphyllum",
+  "scientificName": "Spathiphyllum",
+  "commonNames": [
+   "Peace lily"
+  ],
+  "family": "Araceae",
+  "category": "flowering",
+  "description": "A shade-tolerant plant with glossy leaves and white hooded flowers.",
+  "lightMin": "low",
+  "lightMax": "medium",
+  "dryDown": "top_dry",
+  "soil": "all_purpose",
+  "tempMinC": 20,
+  "tempMaxC": 29,
+  "matureHeightCm": 91,
+  "matureSpreadCm": 91,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Can cause mouth pain, drooling and vomiting.",
+  "careNotes": "Keep the soil moist but never soggy. Keep it out of direct sun.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Spathiphyllum",
+    "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+   }
+  ]
+ },
+ {
+  "slug": "aloe-vera",
+  "scientificName": "Aloe vera",
+  "commonNames": [
+   "Aloe",
+   "Medicinal aloe"
+  ],
+  "family": "Asphodelaceae",
+  "category": "succulent",
+  "description": "A fleshy-leaved succulent for a sunny spot.",
+  "lightMin": "bright_indirect",
+  "lightMax": "direct",
+  "dryDown": "fully_dry",
+  "soil": "succulent",
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs.",
+  "careNotes": "Let the soil dry completely and water less in winter. A clay pot with drainage holes works well.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Aloe vera",
+    "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+   }
+  ]
+ },
+ {
+  "slug": "ficus-elastica",
+  "scientificName": "Ficus elastica",
+  "commonNames": [
+   "Rubber plant"
+  ],
+  "family": "Moraceae",
+  "category": "foliage",
+  "description": "A tree-like houseplant with broad, glossy leaves.",
+  "lightMin": "low",
+  "lightMax": "bright_indirect",
+  "dryDown": "top_dry",
+  "soil": "all_purpose",
+  "tempMinC": 13,
+  "tempMaxC": null,
+  "matureHeightCm": 305,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs.",
+  "careNotes": "Water regularly without overdoing it, less from autumn to late winter. Avoid cold draughts.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Ficus elastica",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+   }
+  ]
+ },
+ {
+  "slug": "nephrolepis-exaltata",
+  "scientificName": "Nephrolepis exaltata",
+  "commonNames": [
+   "Boston fern",
+   "Sword fern"
+  ],
+  "family": "Polypodiaceae",
+  "category": "fern",
+  "description": "A lush fern with arching fronds that likes humidity.",
+  "lightMin": "bright_indirect",
+  "lightMax": "bright_indirect",
+  "dryDown": "keep_moist",
+  "soil": "all_purpose",
+  "tempMinC": 16,
+  "tempMaxC": 21,
+  "matureHeightCm": 91,
+  "matureSpreadCm": 91,
+  "difficulty": "beginner",
+  "toxicityPets": "non_toxic",
+  "toxicityNote": "Listed as non-toxic to cats and dogs.",
+  "careNotes": "Never let the soil dry out, but water less in winter. A tray of wet pebbles helps with humidity.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Nephrolepis exaltata",
+    "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+   }
+  ]
+ },
+ {
+  "slug": "crassula-ovata",
+  "scientificName": "Crassula ovata",
+  "commonNames": [
+   "Jade plant",
+   "Money plant"
+  ],
+  "family": "Crassulaceae",
+  "category": "succulent",
+  "description": "A slow succulent shrub with thick oval leaves.",
+  "lightMin": "bright_indirect",
+  "lightMax": "bright_indirect",
+  "dryDown": "fully_dry",
+  "soil": "all_purpose",
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs.",
+  "careNotes": "Water moderately once the soil is dry, and less from autumn to late winter.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Crassula ovata",
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+   }
+  ]
+ },
+ {
+  "slug": "ficus-lyrata",
+  "scientificName": "Ficus lyrata",
+  "commonNames": [
+   "Fiddle-leaf fig"
+  ],
+  "family": "Moraceae",
+  "category": "foliage",
+  "description": "A small indoor tree with large violin-shaped leaves.",
+  "lightMin": "bright_indirect",
+  "lightMax": "bright_indirect",
+  "dryDown": null,
+  "soil": "all_purpose",
+  "tempMinC": 13,
+  "tempMaxC": null,
+  "matureHeightCm": 305,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as toxic to cats and dogs if eaten.",
+  "careNotes": "Both too much and too little water can make it drop leaves. Shade it from afternoon sun.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Ficus lyrata",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+   }
+  ]
+ },
+ {
+  "slug": "philodendron-hederaceum",
+  "scientificName": "Philodendron hederaceum",
+  "commonNames": [
+   "Heartleaf philodendron",
+   "Sweetheart plant"
+  ],
+  "family": "Araceae",
+  "category": "foliage",
+  "description": "A trailing vine with heart-shaped leaves.",
+  "lightMin": "low",
+  "lightMax": "medium",
+  "dryDown": "top_dry",
+  "soil": null,
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs. Can cause mouth irritation, drooling and vomiting.",
+  "careNotes": "Keep the soil slightly moist and water less in winter.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Philodendron hederaceum",
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+   }
+  ]
+ },
+ {
+  "slug": "aglaonema",
+  "scientificName": "Aglaonema",
+  "commonNames": [
+   "Chinese evergreen"
+  ],
+  "family": "Araceae",
+  "category": "foliage",
+  "description": "Patterned leaves on a compact plant that manages in dim rooms.",
+  "lightMin": "low",
+  "lightMax": "bright_indirect",
+  "dryDown": "top_dry",
+  "soil": null,
+  "tempMinC": 21,
+  "tempMaxC": 27,
+  "matureHeightCm": 51,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Contains calcium oxalate crystals, a concern for cats and dogs.",
+  "careNotes": "Keep the mix moist in the warm months and let it dry between waterings. Avoid cold water and cold air.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Aglaonema",
+    "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+   }
+  ]
+ },
+ {
+  "slug": "dracaena-fragrans",
+  "scientificName": "Dracaena fragrans",
+  "commonNames": [
+   "Corn plant",
+   "Dragon tree"
+  ],
+  "family": "Asparagaceae",
+  "category": "foliage",
+  "description": "A cane plant with long strap leaves.",
+  "lightMin": "medium",
+  "lightMax": "bright_indirect",
+  "dryDown": "keep_moist",
+  "soil": "all_purpose",
+  "tempMinC": 10,
+  "tempMaxC": 27,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as toxic to cats and dogs, causing mouth and stomach upset.",
+  "careNotes": "Keep moist while growing and water less in winter. Direct sun burns the leaves.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Dracaena fragrans",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+   }
+  ]
+ },
+ {
+  "slug": "peperomia-obtusifolia",
+  "scientificName": "Peperomia obtusifolia",
+  "commonNames": [
+   "Baby rubber plant"
+  ],
+  "family": "Piperaceae",
+  "category": "foliage",
+  "description": "A small, compact plant with thick rounded leaves.",
+  "lightMin": "medium",
+  "lightMax": "bright_indirect",
+  "dryDown": "fully_dry",
+  "soil": null,
+  "tempMinC": null,
+  "tempMaxC": null,
+  "matureHeightCm": 61,
+  "matureSpreadCm": null,
+  "difficulty": "beginner",
+  "toxicityPets": "non_toxic",
+  "toxicityNote": "Listed as non-toxic to cats and dogs.",
+  "careNotes": "Prefers to be on the dry side. Overwatering yellows the leaves and rots the roots.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Peperomia obtusifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/"
+   }
+  ]
+ },
+ {
+  "slug": "anthurium",
+  "scientificName": "Anthurium",
+  "commonNames": [
+   "Flamingo flower",
+   "Laceleaf"
+  ],
+  "family": "Araceae",
+  "category": "flowering",
+  "description": "A tropical plant with waxy, bright flower-like spathes.",
+  "lightMin": "bright_indirect",
+  "lightMax": "bright_indirect",
+  "dryDown": "top_dry",
+  "soil": null,
+  "tempMinC": 18,
+  "tempMaxC": 29,
+  "matureHeightCm": null,
+  "matureSpreadCm": null,
+  "difficulty": "expert",
+  "toxicityPets": "toxic",
+  "toxicityNote": "Listed as a problem for cats and dogs.",
+  "careNotes": "Water when the soil feels dry. It needs warmth and high humidity, or the leaf tips brown.",
+  "sources": [
+   {
+    "title": "NC State Extension Plant Toolbox: Anthurium",
+    "url": "https://plants.ces.ncsu.edu/plants/anthurium/"
+   }
+  ]
+ }
+]
