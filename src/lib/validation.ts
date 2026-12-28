@@ -26,6 +26,7 @@ const pastDate = z.preprocess(blankToNull, z.string()
 /* Sizes and temperatures arrive in the user's units; limits are generous for both. */
 export const plantSchema = z.object({
   nickname: required("a name for your plant", 80),
+  speciesId: z.preprocess(blankToNull, z.uuid("Choose a plant from the list").nullable()),
   commonName: text(120),
   scientificName: text(120),
   locationId: z.preprocess(blankToNull, z.uuid("Choose a room from the list").nullable()),

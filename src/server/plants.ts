@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, ilike, or } from "drizzle-orm";
 import { getDb } from "@/db";
-import { images, locations, plantPhotos, plants } from "@/db/schema";
+import { images, locations, plantPhotos, plants, plantSpecies } from "@/db/schema";
 import { isUuid } from "@/lib/ids";
 import { toCm, type Units } from "@/lib/units";
 import type { PlantInput } from "@/lib/validation";
@@ -57,9 +57,18 @@ function columns(input: PlantInput, units: Units) {
   };
 }
 
+/** A catalogue plant supplies any names left blank; an unknown id is dropped. */
+async function withSpecies(input: PlantInput): Promise<PlantInput> {
+  if (!input.speciesId) return input;
+  const [species] = await getDb().select({ scientificName: plantSpecies.scientificName, commonNames: plantSpecies.commonNames })
+    .from(plantSpecies).where(eq(plantSpecies.id, input.speciesId));
+  if (!species) return { ...input, speciesId: null };
+  return { ...input, scientificName: input.scientificName ?? species.scientificName, commonName: input.commonName ?? species.commonNames[0] ?? null };
+}
+
 export async function createPlant(userId: string, input: PlantInput, units: Units) {
   if (!(await roomBelongsTo(userId, input.locationId))) return null;
-  const [row] = await getDb().insert(plants).values({ ...columns(input, units), ownerId: userId }).returning({ id: plants.id });
+  const [row] = await getDb().insert(plants).values({ ...columns(await withSpecies(input), units), ownerId: userId }).returning({ id: plants.id });
   return row.id;
 }
 
@@ -67,7 +76,7 @@ export async function updatePlant(userId: string, plantId: string, input: PlantI
   if (!can(await getPlantRole(userId, plantId), "edit")) return "not_found";
   const [plant] = await getDb().select({ ownerId: plants.ownerId }).from(plants).where(eq(plants.id, plantId));
   if (!(await roomBelongsTo(plant.ownerId, input.locationId))) return "bad_room";
-  await getDb().update(plants).set(columns(input, units)).where(eq(plants.id, plantId));
+  await getDb().update(plants).set(columns(await withSpecies(input), units)).where(eq(plants.id, plantId));
   return "ok";
 }
 
