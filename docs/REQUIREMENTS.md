@@ -4,16 +4,16 @@ From the project brief. Status changes to VERIFIED only after a test passes.
 
 | ID | Requirement | Day | Status |
 |---|---|---|---|
-| A1 | Register, log in, log out | 2 | NOT STARTED |
-| A2 | Password reset | 2 | NOT STARTED |
-| A3 | User profile and settings | 2 | NOT STARTED |
-| A4 | Location and climate, measurement units | 2 | NOT STARTED |
-| A5 | Plant-care onboarding, notification preferences | 2 | NOT STARTED |
-| B1 | Add, edit, delete plants | 2 | NOT STARTED |
-| B2 | Custom names, acquisition date, rooms | 2 | NOT STARTED |
-| B3 | Upload plant photos | 2 | NOT STARTED |
-| B4 | Search by common or scientific name (own plants; catalogue on Day 3) | 2–3 | NOT STARTED |
-| B5 | Plant profile with care requirements, toxicity, status, upcoming tasks | 2–3 | NOT STARTED |
+| A1 | Register, log in, log out | 2 | VERIFIED |
+| A2 | Password reset | 2 | VERIFIED against a test mail server; no real email provider connected |
+| A3 | User profile and settings | 2 | VERIFIED |
+| A4 | Location and climate, measurement units | 2 | IN PROGRESS: location and units verified; climate arrives with weather (Day 3) |
+| A5 | Plant-care onboarding, notification preferences | 2 | VERIFIED as saved settings; reminders are not sent until Day 5 |
+| B1 | Add, edit, delete plants | 2 | VERIFIED |
+| B2 | Custom names, acquisition date, rooms | 2 | VERIFIED |
+| B3 | Upload plant photos | 2 | VERIFIED |
+| B4 | Search by common or scientific name (own plants; catalogue on Day 3) | 2–3 | IN PROGRESS: own plants verified; catalogue is Day 3 |
+| B5 | Plant profile with care requirements, toxicity, status, upcoming tasks | 2–3 | IN PROGRESS: details and photos verified; care data is Day 3 |
 | B6 | Add a plant from a photo identification | 3 | NOT STARTED |
 | C1 | Watering advice from plant, pot, soil, light, weather, season, history | 3 | NOT STARTED |
 | C2 | Watered, postpone, adjust, dry or wet soil, history | 3 | NOT STARTED |
@@ -26,7 +26,7 @@ From the project brief. Status changes to VERIFIED only after a test passes.
 | G1 | Feed, posts with photos, post page, comments, likes, follows | 6 | NOT STARTED |
 | G2 | Public profiles, discovery and search, sharing tips | 6 | NOT STARTED |
 | G3 | Reporting and moderation | 6 | NOT STARTED |
-| H1 | Invite people; share a plant or a whole collection; roles | 5 | NOT STARTED |
+| H1 | Invite people; share a plant or a whole collection; roles | 5 | NOT STARTED: permission rules tested, no invitations or screens |
 | H2 | Assign tasks, see completed and upcoming, stay in sync | 5–6 | NOT STARTED |
 | I1 | Rooms, categories, custom collections | 5 | NOT STARTED |
 | I2 | Journal, milestones, repotting and health records, timeline | 5 | NOT STARTED |

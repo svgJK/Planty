@@ -2,7 +2,7 @@
 
 Plant care that pays attention to your plant, your home and the weather.
 
-**Status: Day 1 of 7 (26 December 2026).** The foundation is in place. No plant-care feature works yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
+**Status: Day 2 of 7.** Accounts, onboarding, rooms, plants and photos work. Care schedules, identification, Dr. Planty and the community are not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## Run it locally
 
@@ -10,7 +10,7 @@ Needs Node 22+, pnpm 10 and PostgreSQL 16 (15 is the minimum).
 
 ```bash
 pnpm install
-cp .env.example .env         # set DATABASE_URL
+cp .env.example .env         # set DATABASE_URL and BETTER_AUTH_SECRET
 docker compose up -d         # optional: local PostgreSQL
 pnpm db:migrate
 pnpm dev                     # http://localhost:3000

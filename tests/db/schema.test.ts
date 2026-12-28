@@ -49,7 +49,7 @@ describe("ownership rules", () => {
     const { id } = await one(`insert into care_schedules(plant_id,type,next_due_on) values ($1,'water','2027-01-01') returning id`, [plant]);
     await db.query(`insert into care_tasks(schedule_id,plant_id,type,title,due_on) values ($1,$2,'water','Water','2027-01-01')`, [id, plant]);
     await db.query(`delete from plants where id=$1`, [plant]);
-    expect((await one(`select count(*)::int as n from care_tasks`)).n).toBe(0);
+    expect((await one(`select count(*)::int as n from care_tasks where plant_id=$1`, [plant])).n).toBe(0);
   });
 });
 

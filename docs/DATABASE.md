@@ -24,4 +24,4 @@ Source of truth: [`src/db/schema.ts`](../src/db/schema.ts). Migrations are in `d
 - No self-follow. A report targets exactly one post or comment.
 - Deleting a plant removes its photos' records, schedules, tasks and journal.
 
-Deleting image **files** is application work (Day 2); the database only removes their records.
+Deleting image **files** is application work: removing a photo or a plant deletes them. The database only removes records. There is no account deletion yet; when it is added it must delete that user's files too.

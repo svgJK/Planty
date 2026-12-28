@@ -1,15 +1,11 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { NAV_ITEMS } from "../../src/components/shell/nav";
+import { asNewVisitor, register, watchErrors } from "./helpers";
 
-const watchErrors = (page: Page) => {
-  const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
-  return errors;
-};
+test.beforeEach(({ page }) => asNewVisitor(page));
 
 test("every section is reachable, with no errors or sideways scrolling", async ({ page }, info) => {
+  await register(page); // some sections are private
   const errors = watchErrors(page);
   await page.goto("/");
   for (const item of NAV_ITEMS) {

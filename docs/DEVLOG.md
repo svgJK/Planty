@@ -74,3 +74,57 @@ Added: tables for uploaded images, identification results, recovery check-ins an
 The migrations were rebuilt from scratch. A database migrated from the first push must be dropped and migrated again.
 
 Tests: 41 unit and database tests and 30 browser checks pass.
+
+## Day 2: 27 December 2026 (finished the morning of 28 December)
+
+### Completed
+
+| Item | Status |
+|---|---|
+| Register, log in, log out, sign-in rate limit | VERIFIED |
+| Password reset by email | VERIFIED against a local test mail server |
+| Change password | VERIFIED |
+| Onboarding and settings: experience, units, time zone, location, reminder choices | VERIFIED |
+| Profile: name, username, bio | VERIFIED |
+| Home dashboard from real data | VERIFIED |
+| Rooms: add, change, delete | VERIFIED |
+| Plants: add, view, edit, delete, search, room filter | VERIFIED |
+| Photos: upload, resize, strip metadata, choose cover, remove, private delivery | VERIFIED |
+| Access rules: owner, editor, caretaker, viewer | VERIFIED in tests; no sharing screens yet |
+
+The Day 2 goal is met: a user can register, log in and manage plants that stay saved.
+
+### In progress
+
+- Plant profile: care requirements, toxicity and upcoming tasks come with Day 3.
+- Search: covers your own plants; the species catalogue comes with Day 3.
+- Location and climate: location is saved; weather is not read yet.
+
+### Not started
+
+Care logic and tasks (Day 3), identification (Day 3), Dr. Planty, guides and recommendations (Day 4), light, journal, Care Share and notifications (Day 5), community (Day 6).
+
+### Bugs found and fixed
+
+- Finishing onboarding crashed: the reminder types were read from the wrong place.
+- Database tests failed after browser tests because they counted every user's rows.
+- The "Use my current location" button was far from the coordinate fields.
+- Two accessibility checks failed now and then: one measured a colour mid-fade, one ran in the few milliseconds Next.js leaves a page without a title. The tests now wait for both.
+
+### Tests
+
+- Lint and type check: pass.
+- 57 unit and database tests: pass.
+- 38 browser checks: pass, 4 skipped on purpose (password reset and the settings buttons run at desktop size only).
+- Production build passes. Dependency audit: no known vulnerabilities.
+
+### Limitations
+
+- Sign-up tells a visitor when an email already has an account. There is no email verification.
+- Reminder choices are saved; nothing is sent yet.
+- Photos are on local disk. HEIC (the iPhone default) is not accepted.
+- Browser testing used Chromium only, not real devices, Safari or Firefox.
+
+### Remaining and next
+
+Day 3: species catalogue with a source per entry, plant information pages, identification (needs `PLANTNET_API_KEY` for a live test), care logic, watering schedules and the task system.

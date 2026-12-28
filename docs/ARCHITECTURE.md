@@ -17,10 +17,10 @@ PostgreSQL 16 ◄── worker (Day 5: daily task generation, notifications)
 |---|---|---|
 | Web app and API | Next.js 16, React 19 | One codebase for desktop, tablet and phone |
 | Database | PostgreSQL 16, Drizzle ORM, SQL migrations | Constraints enforce ownership in the database itself |
-| Accounts | Better Auth, email and password (Day 2) | Sessions and password reset without hand-written crypto |
+| Accounts | Better Auth, email and password | Sessions and password reset without hand-written crypto |
 | Validation | Zod at every input boundary | |
 | Jobs | pg-boss (Day 5) | Uses PostgreSQL, so no extra server |
-| Images | Storage adapter: local disk, S3-compatible optional (Day 2) | |
+| Images | sharp, stored on local disk (S3-compatible storage is not built) | Uploads are re-encoded, which strips location data |
 | Styling | Tailwind 4 with design tokens | |
 | Tests | Vitest, Playwright | |
 
@@ -30,9 +30,10 @@ A native app was not chosen: the brief asks for desktop, tablet and phone, which
 
 ```
 src/app/          routes and pages
-src/components/   shell (navigation) and ui
+src/components/   shell, ui, forms and plant cards
+src/server/       data access, scoped to the signed-in user
 src/db/           schema and connection
-src/lib/          environment and, later, domain logic (pure, unit-tested)
+src/lib/          environment, validation, units and, later, care logic
 drizzle/          migrations
 ```
 
@@ -47,7 +48,7 @@ Every query is scoped to the signed-in user on the server. Sharing goes through 
 | Caretaker | yes | yes | no | no |
 | Viewer | yes | no | no | no |
 
-Sharing one plant is a collection holding one plant. Sharing everything is a collection with `includes_all_plants`. The role checks are built with plant management (Day 2) and Care Share (Day 5); today only the database constraints exist.
+Sharing one plant is a collection holding one plant. Sharing everything is a collection with `includes_all_plants`. The role check is in `src/server/access.ts` and tested. Invitations and sharing screens arrive with Care Share (Day 5), so nobody can share a plant yet. A plant or photo you may not see is answered "not found".
 
 ## Watering advice (design, built on Day 3)
 
@@ -85,3 +86,8 @@ The database rejects a lux value from anything but a sensor. A native Android ap
 ## Deployment (Day 7)
 
 A Node container, a worker, PostgreSQL and persistent image storage. Web push and camera access need HTTPS.
+
+Two things to get right when deploying:
+
+- The app must sit behind a proxy that **overwrites** `X-Forwarded-For`. The sign-in rate limit trusts it, so a client that can set it can avoid the limit.
+- `UPLOAD_DIR` must survive restarts. The rate limit is held in memory, so it is per instance.

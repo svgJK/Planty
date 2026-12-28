@@ -1,6 +1,6 @@
 # External services
 
-Checked 26 December 2026. None is connected yet. Verify terms again before launch.
+Terms checked 26 December 2026; verify them again before launch. Email sending is built and tested against a local test server. No outside service is connected yet.
 
 | Need | Service | Key | Cost and limits | Needed |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Checked 26 December 2026. None is connected yet. Verify terms again before launc
 |---|---|
 | Pl@ntNet | Identify says it is not configured. Adding a plant by hand still works |
 | Claude | Dr. Planty offers a rule-based symptom checklist, labelled as not AI |
-| SMTP | In development only, the reset link is printed in the server log. In production, reset is unavailable |
+| SMTP | In development only, the reset link is printed in the server log. In production, the page says reset is not set up |
 | VAPID | In-app notifications only |
 
 ## Decisions for the owner

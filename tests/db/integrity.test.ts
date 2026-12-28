@@ -115,7 +115,7 @@ describe("deleting things", () => {
     const t = await task(s, p, "2027-01-04", "done");
     await db.query(`insert into task_completions(task_id,plant_id,type) values ($1,$2,'water')`, [t, p]);
     await db.query(`delete from care_schedules where id=$1`, [s]);
-    expect(await one(`select task_id, plant_id from task_completions`)).toEqual({ task_id: null, plant_id: p });
+    expect(await one(`select task_id, plant_id from task_completions where plant_id=$1`, [p])).toEqual({ task_id: null, plant_id: p });
   });
   it("removes a whole account without touching anyone else's records", async () => {
     // Ana has a bit of everything, and Ben has helped with her plant.
@@ -138,9 +138,9 @@ describe("deleting things", () => {
     await db.query(`delete from "user" where id='ana'`);
     await db.query("set constraints all immediate");
 
-    expect(await one(`select count(*)::int as n from plants`)).toEqual({ n: 1 });
+    expect(await one(`select count(*)::int as n from plants where owner_id in ('ana','ben')`)).toEqual({ n: 1 });
     expect(await one(`select count(*)::int as n from plant_photos where plant_id=$1`, [his])).toEqual({ n: 1 });
-    expect(await one(`select count(*)::int as n from posts`)).toEqual({ n: 0 });
+    expect(await one(`select count(*)::int as n from posts where author_id in ('ana','ben')`)).toEqual({ n: 0 });
     expect(await one(`select count(*)::int as n from "user" where id='ben'`)).toEqual({ n: 1 });
   });
 });
