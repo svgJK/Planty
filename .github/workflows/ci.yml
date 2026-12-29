@@ -48,3 +48,4 @@ jobs:
       - run: pnpm test:live
         env:
           PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
