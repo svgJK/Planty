@@ -21,7 +21,7 @@ describe("real services", () => {
     const photo = await fetch(source, { headers: agent });
     expect(photo.status, "Wikimedia photo").toBe(200);
     const answer = await askPlantNet(await sharp(Buffer.from(await photo.arrayBuffer())).jpeg().toBuffer());
-    expect(answer.status).toBe("ok");
+    expect(answer.status, `Pl@ntNet HTTP ${"httpStatus" in answer ? answer.httpStatus : "none"}`).toBe("ok");
     if (answer.status !== "ok") return;
     const top = answer.results[0];
     note("Plantnet", `ok: ${top.scientificName} ${Math.round(top.score * 100)}% for ${source.split("/").pop()}`);

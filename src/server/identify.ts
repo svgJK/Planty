@@ -41,7 +41,7 @@ export async function askPlantNet(jpeg: Buffer, fetcher: typeof fetch = fetch) {
     if (response.status === 429) return { status: "busy" as const };
     if (!response.ok) {
       console.error(`Plant identification failed with status ${response.status}`);
-      return { status: "failed" as const };
+      return { status: "failed" as const, httpStatus: response.status };
     }
     const results = reply.parse(await response.json()).results
       .map((r) => ({ scientificName: r.species.scientificNameWithoutAuthor, commonNames: r.species.commonNames ?? [], score: r.score }))
