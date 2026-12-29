@@ -4,6 +4,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import species from "../../data/species.json";
 import { seedSpecies } from "@/db/seed-species";
 import { plantSpecies } from "@/db/schema";
+import { findSpeciesByName, listSpecies } from "@/server/species";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle(pool);
@@ -23,5 +24,15 @@ describe("plant catalogue", () => {
     await seedSpecies(db);
     const rows = await db.select().from(plantSpecies);
     expect(rows.filter((r) => species.some((s) => s.slug === r.slug))).toHaveLength(species.length);
+  });
+
+  it("searches by scientific or common name, filters pet safe, and matches a genus entry", async () => {
+    await seedSpecies(db);
+    const names = async (filter: Parameters<typeof listSpecies>[0]) => (await listSpecies(filter)).map((r) => r.scientificName);
+    expect(await names({ q: "epipremnum" })).toContain("Epipremnum aureum");
+    expect(await names({ q: "snake plant" })).toContain("Dracaena trifasciata");
+    expect(await names({ petSafe: true })).toContain("Chlorophytum comosum");
+    expect(await names({ petSafe: true })).not.toContain("Aloe vera");
+    expect((await findSpeciesByName("Spathiphyllum wallisii"))?.scientificName).toBe("Spathiphyllum");
   });
 });

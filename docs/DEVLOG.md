@@ -129,3 +129,48 @@ Care logic and tasks (Day 3), identification (Day 3), Dr. Planty, guides and rec
 ### Remaining and next
 
 Day 3: species catalogue with a source per entry, plant information pages, identification (needs `PLANTNET_API_KEY` for a live test), care logic, watering schedules and the task system.
+
+## Day 3: 28 December 2026 (finished 29 December)
+
+### Completed
+
+| Item | Status |
+|---|---|
+| Plant catalogue: 16 plants with sources, search, pet-safe filter, plant pages | VERIFIED |
+| Plant types that fill in names and care requirements | VERIFIED |
+| Watering estimate with reasons and missing inputs; learns from soil reports | VERIFIED |
+| Tasks: generated, custom, done, tomorrow, skip, missed, own interval, off, history | VERIFIED |
+| Care Schedule page and "To do today" on Home | VERIFIED |
+| Weather from Open-Meteo | VERIFIED live in CI |
+| Photo identification with match scores, alternatives and adding the plant | VERIFIED: flow with a stand-in; the real service checked in CI |
+
+### In progress
+
+- Catalogue: 16 plants, no category browsing.
+
+### Not started
+
+Dr. Planty, guides and recommendations (Day 4), light, journal, Care Share and notifications (Day 5), community (Day 6).
+
+### Bugs found and fixed
+
+- A large phone photo (about 12 MB) crashed the upload. The browser now shrinks photos first.
+- Test fixes: the Identify page now needs an account, so the signed-out accessibility check moved; the live test's photo search returned nothing.
+
+### Unexplained
+
+- One live CI request to Pl@ntNet failed; the next run, with the same photo and key, succeeded. The HTTP status was not recorded then. It is now.
+
+### Tests
+
+- Lint and type check: pass.
+- 97 unit and database tests: pass.
+- 51 browser checks: pass, 6 skipped on purpose (some run at one screen size only).
+- Live: Open-Meteo answered; Pl@ntNet named a Wikipedia Monstera photo correctly (83%).
+
+### Limitations
+
+- No reminders are sent yet: tasks show only inside the app.
+- Care advice is rules of thumb. Toxicity comes from one source.
+- Identification was not tried with a real phone camera.
+

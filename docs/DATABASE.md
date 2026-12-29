@@ -1,6 +1,6 @@
 # Database
 
-Source of truth: [`src/db/schema.ts`](../src/db/schema.ts). Migrations are in `drizzle/`.
+Source of truth: [`src/db/schema.ts`](../src/db/schema.ts). Migrations are in `drizzle/`. `pnpm db:migrate` also loads `plant_species` from `data/species.json`.
 
 | Area | Tables |
 |---|---|

@@ -50,7 +50,7 @@ Every query is scoped to the signed-in user on the server. Sharing goes through 
 
 Sharing one plant is a collection holding one plant. Sharing everything is a collection with `includes_all_plants`. The role check is in `src/server/access.ts` and tested. Invitations and sharing screens arrive with Care Share (Day 5), so nobody can share a plant yet. A plant or photo you may not see is answered "not found".
 
-## Watering advice (design, built on Day 3)
+## Watering advice
 
 There is no fixed interval per plant. The engine estimates **when to check the soil**:
 
@@ -58,14 +58,28 @@ There is no fixed interval per plant. The engine estimates **when to check the s
 days = species dry-down time
        × pot size × pot material × soil × drainage
        × light × temperature × humidity × season or weather
-       × personal adjustment (0.5 to 2, learned from postpones and soil reports)
+       × personal adjustment (0.5 to 2, learned from soil reports)
 ```
 
 - A missing input counts as 1 (no effect), and the screen says which inputs are missing.
 - Outdoor plants are deferred after enough rain.
 - Reporting wet soil lengthens the estimate; dry soil shortens it.
 - Wording is always "check the soil", never an order to water.
-- The factor values are horticultural rules of thumb, not measured science. They will be documented and tested.
+- The factor values are horticultural rules of thumb, not measured science. They are in `src/lib/care.ts`, with tests.
+- Indoor plants use the room's temperature and humidity only. Outdoor plants use the weather.
+- Between the tropics there is no winter or summer factor.
+- A task overdue by a whole interval is recorded as missed once, and a new one is due today.
+
+## Catalogue interpretation
+
+- Where the source only says to let the soil dry between waterings for a leafy vine, the check is set early (half dry).
+- Care level follows the source's maintenance level: low is beginner, medium intermediate, high expert.
+- "Non-toxic" is used only where the source tags the plant so. Categories are Planty's own.
+
+## Known gaps
+
+- A photo that was identified but never added to a plant stays stored.
+- Tasks for shared plants will join the agenda with Care Share (Day 5).
 
 ## Uncertainty rules
 

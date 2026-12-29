@@ -1,6 +1,6 @@
 # External services
 
-Terms checked 26 December 2026; verify them again before launch. Email sending is built and tested against a local test server. No outside service is connected yet.
+Terms checked 26 December 2026; verify them again before launch. Pl@ntNet and Open-Meteo are connected and were checked live from GitHub Actions on 29 December 2026. Email sending is tested against a local test server only.
 
 | Need | Service | Key | Cost and limits | Needed |
 |---|---|---|---|---|
@@ -9,6 +9,14 @@ Terms checked 26 December 2026; verify them again before launch. Email sending i
 | Diagnosis from photos | [Claude API](https://docs.claude.com) | `ANTHROPIC_API_KEY` | Paid per use | Day 4 |
 | Password reset email | Any SMTP provider | `SMTP_URL` | Depends on provider | Day 2 |
 | Push notifications | Web Push (VAPID) | self-generated | Free. On iPhone and iPad the app must be added to the Home Screen | Day 5 |
+
+## Settings
+
+- `PLANTNET_API_KEY` must be set wherever the app runs. The GitHub secret only serves the CI check.
+- Each person may identify 20 photos a day, to protect the shared quota.
+- The photo is sent to Pl@ntNet after location data is removed.
+- `WEATHER_ENABLED=off` stops all weather requests.
+- `PLANTNET_API_URL` points identification somewhere else; the browser tests use it for a stand-in.
 
 ## Without a key
 
@@ -25,10 +33,12 @@ Terms checked 26 December 2026; verify them again before launch. Email sending i
 
 ## Plant data
 
-[Perenual's free tier](https://perenual.com/subscription-api-pricing) allows 100 requests a day and covers only species IDs 1 to 3000. That is too thin to depend on, so Planty will keep its own catalogue of common plants (Day 3), with a source cited for each entry. Toxicity stays "unknown" unless a reliable source says otherwise.
+Planty keeps its own catalogue in `data/species.json`: 16 common houseplants, each citing the NC State Extension Plant Toolbox page it was taken from. A fact the page does not state is left empty. Toxicity comes from that one source.
+
+[Perenual's free tier](https://perenual.com/subscription-api-pricing) was rejected: 100 requests a day and only species IDs 1 to 3000.
 
 ## Testing with real services
 
-The development workspace used on Day 1 could not reach Pl@ntNet or Open-Meteo (blocked by its network policy). Live tests for them will run in GitHub Actions, with keys stored as repository secrets. Until such a run passes, those features are at most IMPLEMENTED, not VERIFIED.
+The development workspace cannot reach Pl@ntNet or Open-Meteo. `pnpm test:live` runs in the `live` job in GitHub Actions on every push, with the key stored as a repository secret. It fails if either service stops answering.
 
 This repository is public. Never commit a key.
