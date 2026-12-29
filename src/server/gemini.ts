@@ -4,6 +4,8 @@
 type Config = { GEMINI_API_KEY?: string; GEMINI_API_URL?: string; GEMINI_MODEL?: string };
 
 export const DEFAULT_MODEL = "gemini-3.8-flash";
+/** Asked when the first model is out of capacity or quota. */
+export const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 export type GeminiAnswer =
   | { status: "ok"; data: unknown }
@@ -16,11 +18,15 @@ export async function askGemini(
   config: Config = process.env as Config,
 ): Promise<GeminiAnswer> {
   if (!config.GEMINI_API_KEY) return { status: "unavailable" };
-  const model = encodeURIComponent(config.GEMINI_MODEL || DEFAULT_MODEL);
+  const first = await ask(config.GEMINI_MODEL || DEFAULT_MODEL, request, fetcher, config);
+  return first.status === "busy" ? ask(FALLBACK_MODEL, request, fetcher, config) : first;
+}
+
+async function ask(model: string, request: Parameters<typeof askGemini>[0], fetcher: typeof fetch, config: Config): Promise<GeminiAnswer> {
   try {
-    const response = await fetcher(`${config.GEMINI_API_URL || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, {
+    const response = await fetcher(`${config.GEMINI_API_URL || "https://generativelanguage.googleapis.com"}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": config.GEMINI_API_KEY },
+      headers: { "content-type": "application/json", "x-goog-api-key": config.GEMINI_API_KEY! },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: request.system }] },
         contents: [{ role: "user", parts: [

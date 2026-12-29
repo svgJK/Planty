@@ -30,4 +30,13 @@ describe("askGemini", () => {
   it("fails cleanly on an answer that is not JSON", async () => {
     expect(await askGemini(request, reply("sorry"), { GEMINI_API_KEY: "k" })).toEqual({ status: "failed" });
   });
+
+  it("tries the lighter model once when the first is overloaded", async () => {
+    const fetcher = reply('{"ok":true}');
+    fetcher.mockResolvedValueOnce(new Response("", { status: 503 }));
+    expect(await askGemini(request, fetcher, { GEMINI_API_KEY: "k" })).toEqual({ status: "ok", data: { ok: true } });
+    expect(fetcher.mock.calls.map(([url]) => String(url).split("/models/")[1])).toEqual([
+      "gemini-3.8-flash:generateContent", "gemini-3.5-flash-lite:generateContent",
+    ]);
+  });
 });
