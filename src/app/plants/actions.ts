@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { formValues, parseForm, rejected, type FormState } from "@/lib/forms";
 import { plantSchema, roomSchema } from "@/lib/validation";
+import { addIdentifiedPlant, identifyPlant } from "@/server/identify";
 import { InvalidImage, MAX_UPLOAD_BYTES } from "@/server/images";
 import { addPhoto, removePhoto, setCover } from "@/server/photos";
 import { createPlant, deletePlant, updatePlant } from "@/server/plants";
@@ -18,6 +19,40 @@ export async function createPlantAction(state: FormState, data: FormData): Promi
   const id = await createPlant(user.id, input, (await getPreferences(user.id)).units);
   if (!id) return rejected(state, data, { locationId: "Choose one of your rooms" });
   redirect(`/plants/${id}`);
+}
+
+export async function identifiedPlantAction(identificationId: string, state: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const { data: input, errors } = parseForm(plantSchema, data);
+  if (!input) return rejected(state, data, errors);
+  const id = await addIdentifiedPlant(user.id, identificationId, input, (await getPreferences(user.id)).units);
+  if (!id) return rejected(state, data, { form: "That could not be added. Identify the photo again." });
+  redirect(`/plants/${id}`);
+}
+
+const PROBLEMS = {
+  unavailable: "Identification is not set up on this server.",
+  no_match: "No plant was recognised. Try a closer, sharper photo of a leaf or flower.",
+  busy: "The identification service has reached its limit for now. Try again later.",
+  limit: "You have used today's 20 identifications. Try again tomorrow.",
+  failed: "The identification service could not be reached. Try again.",
+};
+
+export async function identifyAction(state: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const file = data.get("photo");
+  const fail = (photo: string): FormState => ({ attempt: state.attempt + 1, errors: { photo } });
+  if (!(file instanceof File) || file.size === 0) return fail("Choose a photo to identify");
+  if (file.size > MAX_UPLOAD_BYTES) return fail("Photos can be at most 8 MB");
+  let result;
+  try {
+    result = await identifyPlant(user.id, Buffer.from(await file.arrayBuffer()));
+  } catch (error) {
+    if (error instanceof InvalidImage) return fail(error.message);
+    throw error;
+  }
+  if (result.status !== "ok") return fail(PROBLEMS[result.status]);
+  redirect(`/identify/${result.id}`);
 }
 
 export async function updatePlantAction(plantId: string, state: FormState, data: FormData): Promise<FormState> {
