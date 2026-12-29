@@ -16,7 +16,8 @@ export default defineConfig({
     reuseExistingServer: false,
     env: { BETTER_AUTH_URL: "http://localhost:3100", SMTP_URL: "smtp://127.0.0.1:2525", UPLOAD_DIR: path.join(os.tmpdir(), "planty-e2e-uploads"),
       // Identification is tested against a stand-in; the real service is checked by tests/live.
-      PLANTNET_API_URL: "http://127.0.0.1:2626", PLANTNET_API_KEY: "test-key" },
+      PLANTNET_API_URL: "http://127.0.0.1:2626", PLANTNET_API_KEY: "test-key",
+      GEMINI_API_URL: "http://127.0.0.1:2627", GEMINI_API_KEY: "test-key" },
   },
   projects: [
     { name: "mobile", use: { viewport: { width: 375, height: 740 } } },

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addPhotoAction, coverAction, deletePlantAction, removePhotoAction } from "@/app/plants/actions";
 import { CarePanel } from "@/components/care/CarePanel";
+import { CaseList } from "@/components/care/CaseList";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { button, card, link } from "@/components/ui/styles";
@@ -9,6 +10,7 @@ import { LABELS } from "@/lib/labels";
 import { fromCm, lengthUnit } from "@/lib/units";
 import { can } from "@/server/access";
 import { getPlantCare } from "@/server/care";
+import { listCases } from "@/server/doctor";
 import { getPlant } from "@/server/plants";
 import { getPreferences } from "@/server/preferences";
 import { requireUser } from "@/server/session";
@@ -22,6 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { plant, roomName, photos, role } = found;
   const { units, timezone } = await getPreferences(user.id);
   const care = await getPlantCare(user.id, plant.id);
+  const cases = await listCases(user.id, plant.id);
   const length = (cm: number | null) => (cm === null ? null : `${fromCm(cm, units)} ${lengthUnit(units)}`);
   const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: timezone });
   const facts: [string, string | null][] = [
@@ -58,6 +61,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </section>
 
         {care ? <CarePanel plantId={plant.id} care={care} units={units} /> : null}
+
+        {can(role, "care") ? (
+          <section className={card} aria-labelledby="health">
+            <h2 id="health" className="mb-3 text-xl font-semibold">Health</h2>
+            {cases.length ? <div className="mb-4"><CaseList cases={cases} timezone={timezone} /></div> : <p className="mb-4 text-muted">No problems recorded.</p>}
+            <Link href={`/doctor?plant=${plant.id}`} className={button.secondary}>Ask Dr. Planty</Link>
+          </section>
+        ) : null}
 
         <section className={card} aria-labelledby="photos">
           <h2 id="photos" className="mb-3 text-xl font-semibold">Photos</h2>
