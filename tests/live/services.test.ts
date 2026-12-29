@@ -14,16 +14,17 @@ describe("real services", () => {
     note("Open-Meteo", `ok: ${weather!.temperatureC} C, ${weather!.humidity}% humidity, ${weather!.rainMm} mm`);
   });
 
-  it.skipIf(!process.env.PLANTNET_API_KEY)("Pl@ntNet recognises a Monstera photo from Wikimedia Commons", async () => {
-    const search = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=1"
-      + "&gsrsearch=Monstera%20deliciosa%20leaf%20filetype%3Abitmap&prop=imageinfo&iiprop=url&iiurlwidth=800", { headers: agent });
-    const pages = Object.values((await search.json()).query.pages) as { title: string; imageinfo: { thumburl: string }[] }[];
-    const photo = await fetch(pages[0].imageinfo[0].thumburl, { headers: agent });
+  it.skipIf(!process.env.PLANTNET_API_KEY)("Pl@ntNet recognises a Monstera photo from Wikipedia", async () => {
+    const summary = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/Monstera_deliciosa", { headers: agent });
+    expect(summary.status, "Wikipedia page summary").toBe(200);
+    const source = ((await summary.json()) as { thumbnail: { source: string } }).thumbnail.source;
+    const photo = await fetch(source, { headers: agent });
+    expect(photo.status, "Wikimedia photo").toBe(200);
     const answer = await askPlantNet(await sharp(Buffer.from(await photo.arrayBuffer())).jpeg().toBuffer());
     expect(answer.status).toBe("ok");
     if (answer.status !== "ok") return;
     const top = answer.results[0];
-    note("Plantnet", `ok: ${top.scientificName} ${Math.round(top.score * 100)}% for ${pages[0].title}`);
+    note("Plantnet", `ok: ${top.scientificName} ${Math.round(top.score * 100)}% for ${source.split("/").pop()}`);
     expect(answer.results.some((r) => r.scientificName.startsWith("Monstera"))).toBe(true);
   });
 
