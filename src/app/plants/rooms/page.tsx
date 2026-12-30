@@ -39,6 +39,7 @@ export default async function Page() {
                 <p className="text-muted">
                   {LABELS.placement[room.placement]}. {room.light ? LABELS.light[room.light] : "Light not set"}. {Number(room.plantCount)} {Number(room.plantCount) === 1 ? "plant" : "plants"}.
                 </p>
+                <p className="mt-2"><Link href={`/light?room=${room.id}`} className={link}>Measure light</Link></p>
                 <details className="mt-3">
                   <summary className={`cursor-pointer ${link}`}>Change or delete</summary>
                   <div className="mt-4">
