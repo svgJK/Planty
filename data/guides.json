@@ -1,0 +1,284 @@
+[
+ {
+  "slug": "watering",
+  "title": "Watering",
+  "summary": "Water when the plant needs it, not on fixed days.",
+  "steps": [
+   {
+    "title": "Check first",
+    "body": "Push a finger about 2 to 3 cm into the soil. Water most plants when it feels dry there. Ferns and some others like it evenly moist."
+   },
+   {
+    "title": "Water thoroughly",
+    "body": "Water until it runs from the drainage holes."
+   },
+   {
+    "title": "Empty the saucer",
+    "body": "After 10 to 20 minutes, pour away what is left. Pots should not stand in water."
+   },
+   {
+    "title": "Expect change",
+    "body": "Growing plants, small pots and clay pots dry out faster."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   }
+  ]
+ },
+ {
+  "slug": "repotting",
+  "title": "Repotting",
+  "summary": "Move up one size when the roots have filled the pot.",
+  "steps": [
+   {
+    "title": "Look for signs",
+    "body": "Roots on the surface or out of the holes, or soil that dries much faster than before."
+   },
+   {
+    "title": "Check the root ball",
+    "body": "Slide the plant out. If the soil falls away easily, it does not need a bigger pot yet."
+   },
+   {
+    "title": "Go up one size",
+    "body": "A pot that is far too big holds water and invites root rot."
+   },
+   {
+    "title": "Use fresh mix",
+    "body": "Use a soilless potting mix that drains well. Spring is the best time."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   }
+  ]
+ },
+ {
+  "slug": "soil",
+  "title": "Soil and drainage",
+  "summary": "Good drainage matters as much as watering.",
+  "steps": [
+   {
+    "title": "Choose a soilless mix",
+    "body": "Use a potting mix that drains well."
+   },
+   {
+    "title": "Never use garden soil",
+    "body": "It can carry pests into the house."
+   },
+   {
+    "title": "Start clean",
+    "body": "Use clean pots with drainage holes."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   },
+   {
+    "title": "University of Minnesota Extension: Insects on indoor plants",
+    "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+   }
+  ]
+ },
+ {
+  "slug": "fertilizing",
+  "title": "Fertilizing",
+  "summary": "Feed lightly, and only while the plant is growing.",
+  "steps": [
+   {
+    "title": "Choose the season",
+    "body": "Feed from spring to autumn. Pause in winter, unless the plant flowers then."
+   },
+   {
+    "title": "Go gently",
+    "body": "About once every one to two months is typical. Half strength is a safe choice."
+   },
+   {
+    "title": "Follow the label",
+    "body": "Dilute concentrates as directed. Too much can burn leaves or kill the plant."
+   }
+  ],
+  "safety": "Store fertilizer away from children and pets.",
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   },
+   {
+    "title": "University of Minnesota Extension: Insects on indoor plants",
+    "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+   }
+  ]
+ },
+ {
+  "slug": "propagation",
+  "title": "Propagation",
+  "summary": "Grow new plants from cuttings or by dividing.",
+  "steps": [
+   {
+    "title": "Take a stem cutting",
+    "body": "Cut a 10 to 15 cm healthy tip just below a node. Remove the leaves from the lower half."
+   },
+   {
+    "title": "Plant it",
+    "body": "Set the base 2 to 5 cm deep in clean perlite, vermiculite, sand or a peat mix, then water."
+   },
+   {
+    "title": "Keep it humid",
+    "body": "Cover loosely with a clear bag that does not touch the leaves. Keep out of direct sun."
+   },
+   {
+    "title": "Pot it on",
+    "body": "Move it once roots are about 2 to 3 cm long."
+   },
+   {
+    "title": "Or divide",
+    "body": "Plants with offsets, such as spider plants, can be split into pieces that already have roots."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "University of Missouri Extension: Home propagation of houseplants",
+    "url": "https://extension.missouri.edu/publications/g6560"
+   }
+  ]
+ },
+ {
+  "slug": "pruning-cleaning",
+  "title": "Pruning and cleaning leaves",
+  "summary": "Tidy, clean leaves make problems easier to see.",
+  "steps": [
+   {
+    "title": "Remove what is dead",
+    "body": "Take off dead leaves and flowers."
+   },
+   {
+    "title": "Cut out damage",
+    "body": "Prune small areas of pest or disease damage with a clean blade."
+   },
+   {
+    "title": "Wipe or rinse",
+    "body": "Wipe leaves with a damp cloth, or rinse with lukewarm water. Skip leaf shine and milk."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   },
+   {
+    "title": "University of Minnesota Extension: Insects on indoor plants",
+    "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+   }
+  ]
+ },
+ {
+  "slug": "pests",
+  "title": "Preventing and treating pests",
+  "summary": "Look often and act early, without chemicals first.",
+  "steps": [
+   {
+    "title": "Quarantine newcomers",
+    "body": "Keep new plants apart for one to two weeks."
+   },
+   {
+    "title": "Inspect weekly",
+    "body": "Check both sides of leaves, leaf joints, stems and pot rims for webbing, sticky residue or eggs."
+   },
+   {
+    "title": "Separate the sick",
+    "body": "Move an infested plant away from the others."
+   },
+   {
+    "title": "Remove by hand or water",
+    "body": "Wipe or rinse. Pick off mealybugs with tweezers or a swab dipped in alcohol."
+   },
+   {
+    "title": "Fungus gnats",
+    "body": "Let the surface soil dry between waterings, without letting the plant wilt."
+   },
+   {
+    "title": "Know when to stop",
+    "body": "A heavily infested plant may be best thrown away to protect the rest."
+   }
+  ],
+  "safety": "If you use a pesticide, choose one labelled for indoor plants and for that pest, follow the label exactly, ventilate, and keep people and pets away. Do not mix your own soap sprays.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Insects on indoor plants",
+    "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+   }
+  ]
+ },
+ {
+  "slug": "recovery",
+  "title": "Helping a struggling plant",
+  "summary": "Find the cause before treating.",
+  "steps": [
+   {
+    "title": "Check water",
+    "body": "Yellowing, wilting and rot suggest too much. Stunted growth and wilting can mean too little."
+   },
+   {
+    "title": "Check light",
+    "body": "Faded leaves and weak growth suggest too little. Scorched, washed-out leaves suggest too much."
+   },
+   {
+    "title": "Check the roots",
+    "body": "A pot-bound plant yellows and dries out fast."
+   },
+   {
+    "title": "Check for pests",
+    "body": "Look under leaves and at growing tips."
+   },
+   {
+    "title": "Change one thing",
+    "body": "Then watch the new growth."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   }
+  ]
+ },
+ {
+  "slug": "seasons",
+  "title": "Seasonal care",
+  "summary": "Plants slow down when days are short.",
+  "steps": [
+   {
+    "title": "Winter",
+    "body": "Water less and pause feeding, unless the plant flowers in winter. Keep away from cold draughts."
+   },
+   {
+    "title": "Spring",
+    "body": "Growth picks up. This is the time to repot and to start feeding again."
+   },
+   {
+    "title": "Near the equator",
+    "body": "With little change in day length, go by what the soil and the new growth tell you."
+   }
+  ],
+  "safety": null,
+  "sources": [
+   {
+    "title": "UW-Madison Extension: Houseplant Care",
+    "url": "https://hort.extension.wisc.edu/articles/houseplant-care/"
+   }
+  ]
+ }
+]

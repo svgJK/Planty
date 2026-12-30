@@ -14,6 +14,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   return (
     <>
       <PageHeader title="Discover" intro="Look up a plant by its common or scientific name. Every entry names its source." />
+      <div className="mb-6 flex flex-wrap gap-3">
+        <Link href="/discover/recommend" className={button.primary}>Find a plant for my home</Link>
+        <Link href="/discover/guides" className={button.secondary}>Care guides</Link>
+      </div>
       <form role="search" className="mb-6 flex flex-wrap items-end gap-3">
         <label className="grow">
           <span className="mb-1 block font-medium">Search plants</span>
