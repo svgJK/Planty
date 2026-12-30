@@ -10,6 +10,8 @@ function createAuth() {
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+    // The same Codespaces forwarding quirk as in next.config.ts.
+    trustedOrigins: process.env.CODESPACE_NAME ? ["http://localhost:3000", "https://localhost:3000"] : [],
     database: drizzleAdapter(getDb(), { provider: "pg", schema: { user, session, account, verification } }),
     emailAndPassword: {
       enabled: true,

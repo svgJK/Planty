@@ -1,0 +1,14 @@
+{
+  "name": "Planty",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Planty", "onAutoForward": "notify" } },
+  "updateContentCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/start.sh",
+  "secrets": {
+    "GEMINI_API_KEY": { "description": "Optional. Lets Dr. Planty look at photos." },
+    "PLANTNET_API_KEY": { "description": "Optional. Lets Planty identify plants from photos." }
+  }
+}

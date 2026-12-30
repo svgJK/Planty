@@ -9,10 +9,15 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), ambient-light-sensor=(self), microphone=()" },
 ];
 
+// In GitHub Codespaces the forwarded port can report localhost as the Origin of a request
+// made on the public address. These exact hosts are accepted there and nowhere else.
+const { CODESPACE_NAME: name, GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN: domain } = process.env;
+const codespaceHosts = name && domain ? [`${name}-3000.${domain}`, "localhost:3000"] : undefined;
+
 const config: NextConfig = {
   poweredByHeader: false,
   // Photos are checked again on the server (8 MB); the extra room is for form overhead.
-  experimental: { serverActions: { bodySizeLimit: "9mb" } },
+  experimental: { serverActions: { bodySizeLimit: "9mb", allowedOrigins: codespaceHosts } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
