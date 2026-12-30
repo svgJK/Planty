@@ -4,6 +4,10 @@ Plant care that pays attention to your plant, your home and the weather.
 
 **Status: Day 5 of 7.** Accounts, plants, care tasks, weather, photo identification, Dr. Planty, care guides, plant suggestions, reminders, the plant journal, collections, the Light Meter and Care Share work. The community is not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
 
+## Try it in the browser (GitHub Codespaces)
+
+Open [this link](https://codespaces.new/svgJK/Planty/tree/claude/day-5-reminders-journal-share) while signed in to GitHub and create the codespace. The first start takes several minutes. When the terminal says Planty is running, open the address it prints. The port is private, so only your GitHub account can reach it. This is a test copy: stop the codespace when you are done.
+
 ## Run it locally
 
 Needs Node 22+, pnpm 10 and PostgreSQL 16 (15 is the minimum).
