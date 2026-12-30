@@ -2,7 +2,7 @@
 
 Plant care that pays attention to your plant, your home and the weather.
 
-**Status: Day 3 of 7.** Accounts, rooms, plants, photos, a 16-plant catalogue, care tasks, watering estimates, weather and photo identification work. Dr. Planty, guides, notifications, sharing and the community are not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
+**Status: Day 4 of 7.** Accounts, plants, care tasks, weather, photo identification, Dr. Planty, care guides and plant suggestions work. Light Meter, journal, Care Share, notifications and the community are not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## Run it locally
 
@@ -21,7 +21,7 @@ pnpm dev                     # http://localhost:3000
 ```bash
 pnpm lint && pnpm typecheck
 pnpm test                    # needs a migrated database; each DB test rolls back
-pnpm test:live               # calls the real Open-Meteo and Pl@ntNet
+pnpm test:live               # calls the real Open-Meteo, Pl@ntNet and Gemini
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:e2e                # phone, tablet and desktop sizes

@@ -1,12 +1,12 @@
 # External services
 
-Terms checked 26 December 2026; verify them again before launch. Pl@ntNet and Open-Meteo are connected and were checked live from GitHub Actions on 29 December 2026. Email sending is tested against a local test server only.
+Terms checked 26 to 29 December 2026; verify them again before launch. Pl@ntNet, Open-Meteo and Google Gemini are connected and were checked live from GitHub Actions on 29 December 2026. Email sending is tested against a local test server only.
 
 | Need | Service | Key | Cost and limits | Needed |
 |---|---|---|---|---|
 | Plant identification | [Pl@ntNet](https://my.plantnet.org/pricing) | `PLANTNET_API_KEY` | Free to 500 per day, commercial use allowed | Day 3 |
 | Weather | [Open-Meteo](https://open-meteo.com/en/terms) | none | Free for **non-commercial** use under 10,000 calls per day; attribution required | Day 3 |
-| Diagnosis from photos | [Claude API](https://docs.claude.com) | `ANTHROPIC_API_KEY` | Paid per use | Day 4 |
+| Diagnosis from photos | [Gemini API](https://ai.google.dev/gemini-api/docs/pricing) | `GEMINI_API_KEY` | Free tier with low limits, or paid per use | Day 4 |
 | Password reset email | Any SMTP provider | `SMTP_URL` | Depends on provider | Day 2 |
 | Push notifications | Web Push (VAPID) | self-generated | Free. On iPhone and iPad the app must be added to the Home Screen | Day 5 |
 
@@ -18,12 +18,23 @@ Terms checked 26 December 2026; verify them again before launch. Pl@ntNet and Op
 - `WEATHER_ENABLED=off` stops all weather requests.
 - `PLANTNET_API_URL` points identification somewhere else; the browser tests use it for a stand-in.
 
+## Gemini
+
+Read [Google's terms](https://ai.google.dev/gemini-api/terms) before real people use this:
+
+- Users of an app built on the API must be 18 or older. The AI box asks people to confirm it; nothing verifies it.
+- Offering the app to people in the EEA, Switzerland or the UK requires the paid tier.
+- On the free tier Google may use photos and notes to improve its products, and people may review them.
+- It may not be used for medical advice. Planty only asks about plants.
+
+AI is opt-in for each check. Planty sends the photos, the ticked signs, the notes, and the plant's species, pot and soil. It never sends the person's name or email, or the plant's nickname or room. Each person has 10 AI checks a day. `GEMINI_MODEL` changes the model (default `gemini-3.8-flash`, with `gemini-3.5-flash-lite` when it is busy).
+
 ## Without a key
 
 | Missing | Behaviour |
 |---|---|
 | Pl@ntNet | Identify says it is not configured. Adding a plant by hand still works |
-| Claude | Dr. Planty offers a rule-based symptom checklist, labelled as not AI |
+| Gemini | Dr. Planty offers a rule-based symptom checklist, labelled as not AI |
 | SMTP | In development only, the reset link is printed in the server log. In production, the page says reset is not set up |
 | VAPID | In-app notifications only |
 
@@ -39,6 +50,6 @@ Planty keeps its own catalogue in `data/species.json`: 16 common houseplants, ea
 
 ## Testing with real services
 
-The development workspace cannot reach Pl@ntNet or Open-Meteo. `pnpm test:live` runs in the `live` job in GitHub Actions on every push, with the key stored as a repository secret. It fails if either service stops answering.
+The development workspace cannot reach Pl@ntNet or Open-Meteo. `pnpm test:live` runs in the `live` job in GitHub Actions on every push, with the keys stored as repository secrets. It fails if a service stops answering, which can also happen when a service is briefly overloaded.
 
 This repository is public. Never commit a key.

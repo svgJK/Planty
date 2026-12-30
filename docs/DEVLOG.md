@@ -174,3 +174,44 @@ Dr. Planty, guides and recommendations (Day 4), light, journal, Care Share and n
 - Care advice is rules of thumb. Toxicity comes from one source.
 - Identification was not tried with a real phone camera.
 
+## Day 4: 29 December 2026 (finished 30 December)
+
+### Completed
+
+| Item | Status |
+|---|---|
+| Dr. Planty with AI: photos and notes, up to three causes with confidence and evidence | VERIFIED: flow with a stand-in; the real service checked in CI with text only |
+| Symptom checklist without AI, labelled | VERIFIED |
+| Treatment plan, ticking steps, check-ins, resolve, delete | VERIFIED |
+| Nine care guides with sources | VERIFIED |
+| Plant suggestions: light, temperature, size, pet safety, experience, effort | VERIFIED |
+
+### In progress
+
+- Recommendations do not use saved rooms or humidity.
+
+### Not started
+
+Light Meter, journal, Care Share and notifications (Day 5), community (Day 6).
+
+### Bugs found and fixed
+
+- The first live Gemini request was refused as overloaded (503). Planty now asks a lighter model when that happens.
+
+### Tests
+
+- Lint and type check: pass.
+- 119 unit and database tests: pass.
+- 57 browser checks: pass, 6 skipped on purpose.
+
+### Limitations
+
+- A real photo has not been sent to Gemini yet; the quality of its diagnoses is untested.
+- The 18-or-older box is not verified.
+- No follow-up reminders are sent.
+- Only saved cases count toward the 10 AI checks a day, so refused or failed checks are not limited.
+
+### Stopped part way
+
+The 5-hour usage limit stopped work on the evening of 29 December, while the recommendations were being written.
+

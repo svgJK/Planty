@@ -81,6 +81,13 @@ days = species dry-down time
 - A photo that was identified but never added to a plant stays stored.
 - Tasks for shared plants will join the agenda with Care Share (Day 5).
 
+## Dr. Planty
+
+- With AI ticked, one Gemini request must answer in a fixed JSON shape, which is validated before anything is saved. A bad answer saves nothing.
+- Without AI, `src/lib/checklist.ts` applies fixed rules to the ticked signs. It is labelled as not AI and never says "high" confidence. Its rules are common houseplant advice and have not been reviewed by an expert.
+- Cases are private to the person who opened them, including cases about shared plants.
+- Care guides are static content in `data/guides.json`; the `guides` table is not used.
+
 ## Uncertainty rules
 
 - Identification shows confidence and alternatives. It never picks silently.
