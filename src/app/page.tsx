@@ -4,6 +4,7 @@ import { PlantCard } from "@/components/plants/PlantCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { button, card, link } from "@/components/ui/styles";
 import { getAgenda } from "@/server/care";
+import { remind, unreadCount } from "@/server/notify";
 import { listPlants } from "@/server/plants";
 import { getPreferences } from "@/server/preferences";
 import { listRooms } from "@/server/rooms";
@@ -30,6 +31,8 @@ export default async function Home() {
   }
 
   const [plants, rooms, preferences, agenda] = await Promise.all([listPlants(user.id), listRooms(user.id), getPreferences(user.id), getAgenda(user.id)]);
+  await remind(user.id);
+  const unread = await unreadCount(user.id);
   const due = agenda.tasks.filter((t) => t.due <= agenda.today);
   const unplaced = plants.filter((p) => !p.roomName).length;
   const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -44,6 +47,7 @@ export default async function Home() {
       <div className="mb-6 flex flex-wrap gap-3">
         <Link href="/plants/new" className={button.primary}>Add a plant</Link>
         <Link href="/plants/rooms" className={button.secondary}>Rooms</Link>
+        <Link href="/notifications" className={button.secondary}>Reminders{unread ? ` (${unread} new)` : ""}</Link>
       </div>
       <Agenda id="due" title="To do today" tasks={due.slice(0, 5)} />
       {due.length > 5 ? <p className="mb-8"><Link href="/schedule" className={link}>See all {due.length} tasks</Link></p> : null}

@@ -14,12 +14,12 @@ export const envSchema = z.object({
   GEMINI_API_KEY: optional,
   GEMINI_API_URL: optional,
   GEMINI_MODEL: optional,
+  VAPID_PUBLIC_KEY: optional,
+  VAPID_PRIVATE_KEY: optional,
+  VAPID_SUBJECT: optional,
   WEATHER_ENABLED: optional,
   ANTHROPIC_API_KEY: optional,
   ANTHROPIC_MODEL: optional,
-  VAPID_SUBJECT: optional,
-  VAPID_PUBLIC_KEY: optional,
-  VAPID_PRIVATE_KEY: optional,
   SMTP_URL: optional,
 });
 
