@@ -20,7 +20,7 @@ From the project brief. Status changes to VERIFIED only after a test passes.
 | D1 | Task types: water, fertilise, mist, prune, repot, clean, soil, pest, custom | 3 | VERIFIED for generated and custom tasks |
 | D2 | Generated recurring tasks, completion, missed, snooze, history | 3 | VERIFIED |
 | D3 | In-app and push notifications | 5 | NOT STARTED |
-| E1 | Diagnosis from photos and symptoms with confidence, evidence, causes | 4 | VERIFIED with a stand-in; the real service checked in CI with text only, not photos |
+| E1 | Diagnosis from photos and symptoms with confidence, evidence, causes | 4 | VERIFIED: flow with a stand-in; the real service read one photo in CI. Diagnosis quality is not evaluated |
 | E2 | Treatment steps, prevention, follow-up, saved and tracked | 4 | VERIFIED; no follow-up reminders until Day 5 |
 | F1 | Identify from camera or upload, confidence, alternatives | 3 | VERIFIED for uploads; camera capture not tried on a real phone |
 | G1 | Feed, posts with photos, post page, comments, likes, follows | 6 | NOT STARTED |

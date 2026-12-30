@@ -180,7 +180,7 @@ Dr. Planty, guides and recommendations (Day 4), light, journal, Care Share and n
 
 | Item | Status |
 |---|---|
-| Dr. Planty with AI: photos and notes, up to three causes with confidence and evidence | VERIFIED: flow with a stand-in; the real service checked in CI with text only |
+| Dr. Planty with AI: photos and notes, up to three causes with confidence and evidence | VERIFIED: flow with a stand-in; the real service read one photo in CI |
 | Symptom checklist without AI, labelled | VERIFIED |
 | Treatment plan, ticking steps, check-ins, resolve, delete | VERIFIED |
 | Nine care guides with sources | VERIFIED |
@@ -206,7 +206,7 @@ Light Meter, journal, Care Share and notifications (Day 5), community (Day 6).
 
 ### Limitations
 
-- A real photo has not been sent to Gemini yet; the quality of its diagnoses is untested.
+- Gemini read one real photo in CI. The quality of its diagnoses has not been evaluated.
 - The 18-or-older box is not verified.
 - No follow-up reminders are sent.
 - Only saved cases count toward the 10 AI checks a day, so refused or failed checks are not limited.
