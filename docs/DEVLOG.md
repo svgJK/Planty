@@ -211,6 +211,10 @@ Light Meter, journal, Care Share and notifications (Day 5), community (Day 6).
 - No follow-up reminders are sent.
 - Only saved cases count toward the 10 AI checks a day, so refused or failed checks are not limited.
 
+### Unexplained
+
+- One live CI run failed with code unchanged since a passing run: Pl@ntNet gave no answer within 20 seconds, and Gemini with a photo took longer than the test's 40 seconds. The test now allows Gemini more time.
+
 ### Stopped part way
 
 The 5-hour usage limit stopped work on the evening of 29 December, while the recommendations were being written.
