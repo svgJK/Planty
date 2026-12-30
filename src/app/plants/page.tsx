@@ -22,6 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Link href="/plants/new" className={button.primary}>Add a plant</Link>
         <Link href="/plants/rooms" className={button.secondary}>Rooms</Link>
+        <Link href="/plants/collections" className={button.secondary}>Collections</Link>
       </div>
       <form role="search" className="mb-8 flex flex-wrap items-end gap-3">
         <label className="grow">

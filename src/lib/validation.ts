@@ -51,6 +51,18 @@ export const roomSchema = z.object({
 });
 export type RoomInput = z.output<typeof roomSchema>;
 
+export const journalSchema = z.object({
+  kind: oneOf("journalKind"),
+  occurredOn: pastDate.refine((v) => v !== null, "Enter the date"),
+  body: text(2000),
+  height: number(1, 5000),
+  photoId: z.preprocess(blankToNull, z.uuid("Choose a photo from the list").nullable()),
+});
+export type JournalInput = z.output<typeof journalSchema>;
+
+export const collectionSchema = z.object({ name: required("a collection name", 60) });
+export type CollectionInput = z.output<typeof collectionSchema>;
+
 const isTimeZone = (value: string) => {
   try {
     new Intl.DateTimeFormat("en", { timeZone: value });

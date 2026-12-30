@@ -46,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <>
       <p className="mb-4"><Link href="/plants" className={link}>All plants</Link></p>
       <PageHeader title={plant.nickname} intro={plant.scientificName ?? plant.commonName ?? "Species not set"} />
+      <p className="mb-6"><Link href={`/plants/${plant.id}/journal`} className={button.secondary}>Journal and growth</Link></p>
       <div className="space-y-6">
         <section className={card} aria-labelledby="details">
           <h2 id="details" className="mb-3 text-xl font-semibold">Details</h2>

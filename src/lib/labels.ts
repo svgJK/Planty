@@ -1,5 +1,6 @@
 /** Human wording for stored enum values. */
 export const LABELS = {
+  journalKind: { note: "Note", milestone: "Milestone", growth: "Growth measurement", repot: "Repotting", health: "Health record" },
   placement: { indoor: "Indoors", outdoor: "Outdoors" },
   light: { low: "Low light", medium: "Medium light", bright_indirect: "Bright, indirect", direct: "Direct sun" },
   potMaterial: { terracotta: "Terracotta", ceramic: "Glazed ceramic", plastic: "Plastic", metal: "Metal", wood: "Wood", fabric: "Fabric", other: "Other" },
