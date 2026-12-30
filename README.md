@@ -2,7 +2,7 @@
 
 Plant care that pays attention to your plant, your home and the weather.
 
-**Status: Day 4 of 7.** Accounts, plants, care tasks, weather, photo identification, Dr. Planty, care guides and plant suggestions work. Light Meter, journal, Care Share, notifications and the community are not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
+**Status: Day 5 of 7.** Accounts, plants, care tasks, weather, photo identification, Dr. Planty, care guides, plant suggestions, reminders, the plant journal, collections, the Light Meter and Care Share work. The community is not built yet. See [docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## Run it locally
 
@@ -15,6 +15,10 @@ docker compose up -d         # optional: local PostgreSQL
 pnpm db:migrate              # also loads the plant catalogue
 pnpm dev                     # http://localhost:3000
 ```
+
+## Reminders
+
+Reminders appear in the app when someone opens it. To send push notifications on time, run `pnpm worker` beside the web server with the `VAPID_` settings from `.env.example` filled in.
 
 ## Checks
 

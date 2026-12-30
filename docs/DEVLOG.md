@@ -219,3 +219,48 @@ Light Meter, journal, Care Share and notifications (Day 5), community (Day 6).
 
 The 5-hour usage limit stopped work on the evening of 29 December, while the recommendations were being written.
 
+## Day 5: 30 December 2026
+
+### Completed
+
+| Item | Status |
+|---|---|
+| In-app reminders for due tasks and Dr. Planty follow-ups | VERIFIED |
+| Web push and the worker that sends it | IMPLEMENTED: not tested on a real device |
+| Journal, growth, repotting and health records, timeline, photo comparison | VERIFIED |
+| Custom collections | VERIFIED |
+| Light Meter: own judgement, camera estimate, placement advice | VERIFIED: camera estimate with generated photos only |
+| Light Meter: device sensor | IMPLEMENTED: no device with one to test |
+| Care Share: invitations, roles, shared schedule, assignment | VERIFIED with test accounts |
+
+### In progress
+
+Nothing from Day 5.
+
+### Not started
+
+Community, posts, follows, moderation and public collections (Day 6).
+
+### Bugs found and fixed
+
+- The invitation link pushed the Care Share page sideways on a phone.
+- A task could stay assigned to someone after they lost access, so nobody was reminded.
+
+### Tests
+
+- Lint and type check: pass.
+- 138 unit and database tests: pass.
+- 69 browser checks pass at phone, tablet and desktop widths, 6 skipped on purpose, with accessibility scans on the new pages.
+
+### Limitations
+
+- Push needs `pnpm worker` running and has not reached a real phone or iPad.
+- The camera estimate has not been compared with a real light meter. It needs a JPEG that keeps its exposure settings; whether iPad Safari keeps them is untested.
+- Accounts do not verify email addresses, so an invitation relies on the link staying with the person it was sent to.
+- Shared plants are listed under Care Share, not under My Plants.
+- Care Share and reminders are reached from Home, not from the main navigation.
+
+### Unexplained
+
+- One full browser run had a single "404 Not Found" console error in the journal check. 18 repeats and the next full run passed. Errors now record the address, so a repeat will show what was missing.
+

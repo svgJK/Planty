@@ -112,3 +112,11 @@ Two things to get right when deploying:
 
 - The app must sit behind a proxy that **overwrites** `X-Forwarded-For`. The sign-in rate limit trusts it, so a client that can set it can avoid the limit.
 - `UPLOAD_DIR` must survive restarts. The rate limit is held in memory, so it is per instance.
+
+## Day 5 parts
+
+- **Reminders:** `src/server/notify.ts` writes one notification per task per due date. The web pages call it when opened; `scripts/worker.ts` calls it for everyone every 15 minutes and pushes. `public/sw.js` shows the push.
+- **Journal and collections:** `src/server/journal.ts`, `src/server/collections.ts`.
+- **Light Meter:** `src/lib/light.ts` holds the bands, the camera estimate and the EXIF reader; it runs in the browser, so the photo is not uploaded.
+- **Care Share:** `src/server/sharing.ts` manages invitations and members. `src/server/access.ts` stays the one place that decides what a person may do with a plant. An invitation needs both the link and a matching account email; only a hash of the link is stored, and it lasts 7 days.
+

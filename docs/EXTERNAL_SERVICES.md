@@ -36,11 +36,18 @@ AI is opt-in for each check. Planty sends the photos, the ticked signs, the note
 | Pl@ntNet | Identify says it is not configured. Adding a plant by hand still works |
 | Gemini | Dr. Planty offers a rule-based symptom checklist, labelled as not AI |
 | SMTP | In development only, the reset link is printed in the server log. In production, the page says reset is not set up |
-| VAPID | In-app notifications only |
+| VAPID | In-app reminders only |
 
-## Decisions for the owner
+## Push reminders
 
-- **Will Planty be commercial?** If so, Open-Meteo needs a paid plan.
+- Make keys once with `pnpm exec web-push generate-vapid-keys` and set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT`.
+- Run `pnpm worker`; it checks every 15 minutes. Without it, nothing is pushed.
+- A push says only how many reminders are waiting. Plant names are not sent through the push service.
+- Only the push services of Chrome, Firefox, Safari and Windows are accepted, so the server cannot be pointed at another address.
+
+## Personal use
+
+Planty is for its owner's own use, so no paid tier is planned (decided 30 December 2026). This fits Open-Meteo's non-commercial terms. On Gemini's free tier, Google may use what is sent. Check both again if Planty is ever offered to other people, especially in the EEA, Switzerland or the UK.
 
 ## Plant data
 
