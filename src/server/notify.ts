@@ -51,7 +51,7 @@ export async function remind(userId: string, now = new Date(), send: Sender | nu
   const { today, tasks } = await getAgenda(userId, now);
   const muted: string[] = preferences.mutedTaskTypes;
   const wanted = [
-    ...tasks.filter((t) => t.due <= today && !muted.includes(t.type)).map((t) => ({
+    ...tasks.filter((t) => t.due <= today && t.canDo && (t.assigneeId ?? userId) === userId && !muted.includes(t.type)).map((t) => ({
       title: `${t.title ?? "Care task"}: ${t.nickname}`, body: t.daysLate ? `${t.daysLate} day(s) late.` : "Due today.",
       dedupeKey: `task:${t.id}:${t.due}`, taskId: t.id,
     })),

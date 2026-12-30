@@ -1,4 +1,5 @@
 import { addScheduleAction, scheduleAction, soilAction } from "@/app/schedule/actions";
+import { assignAction } from "@/app/share/actions";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { button, card } from "@/components/ui/styles";
 import { LABELS, optionsFor } from "@/lib/labels";
@@ -11,7 +12,9 @@ import { formatDay, TaskRow } from "./TaskRow";
 type Care = NonNullable<Awaited<ReturnType<typeof getPlantCare>>>;
 const OUTCOME = { done: "Done", skipped: "Skipped", missed: "Missed" };
 
-export function CarePanel({ plantId, care, units }: { plantId: string; care: Care; units: Units }) {
+type Props = { plantId: string; care: Care; units: Units; people: { id: string; name: string }[] };
+
+export function CarePanel({ plantId, care, units, people }: Props) {
   const { estimate, schedules, history, species, today } = care;
   const mayCare = can(care.role, "care");
   const mayEdit = can(care.role, "edit");
@@ -43,7 +46,18 @@ export function CarePanel({ plantId, care, units }: { plantId: string; care: Car
         <ul className="space-y-2">
           {schedules.filter((s) => s.task).map((s) => (
             <TaskRow key={s.task!.id} taskId={s.task!.id} title={s.title} act={mayCare && s.task!.due <= today}
-              detail={`${s.task!.due < today ? "Overdue since" : "Due"} ${formatDay(s.task!.due)}. Every ${s.interval} days.`} />
+              detail={`${s.task!.due < today ? "Overdue since" : "Due"} ${formatDay(s.task!.due)}. Every ${s.interval} days.`}>
+              {mayEdit && people.length > 1 ? (
+                <form action={assignAction.bind(null, plantId, s.task!.id)} className="flex w-full flex-wrap items-center gap-2">
+                  <select key={s.task!.assigneeId ?? ""} name="assignee" defaultValue={s.task!.assigneeId ?? ""} aria-label={`Who does ${s.title}`}
+                    className="rounded-control border border-line bg-surface px-3 py-2">
+                    <option value="">Anyone</option>
+                    {people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                  </select>
+                  <button className={button.secondary} aria-label={`Assign ${s.title}`}>Assign</button>
+                </form>
+              ) : null}
+            </TaskRow>
           ))}
         </ul>
         {mayEdit ? (

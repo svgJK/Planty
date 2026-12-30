@@ -1,9 +1,9 @@
-import { and, desc, eq, inArray, ne } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, or, type SQL } from "drizzle-orm";
 import { getDb } from "@/db";
-import { careSchedules, careTasks, locations, plants, plantSpecies, soilObservations, taskCompletions } from "@/db/schema";
+import { careSchedules, careTasks, locations, plants, plantSpecies, soilObservations, taskCompletions, user } from "@/db/schema";
 import { addDays, daysBetween, learn, rainDelay, taskPlan, todayIn, wateringEstimate, type SoilReport } from "@/lib/care";
 import { isUuid } from "@/lib/ids";
-import { can, getPlantRole } from "./access";
+import { can, getPlantRole, sharedPlants } from "./access";
 import { getPreferences } from "./preferences";
 import { getWeather } from "./weather";
 
@@ -26,7 +26,7 @@ async function contextFor(ownerId: string, now: Date) {
   return { preferences, today, weather };
 }
 
-const plantRows = (where: ReturnType<typeof eq>) => getDb().select({ plant: plants, room: locations, species: plantSpecies }).from(plants)
+const plantRows = (where: SQL) => getDb().select({ plant: plants, room: locations, species: plantSpecies }).from(plants)
   .leftJoin(locations, eq(locations.id, plants.locationId))
   .leftJoin(plantSpecies, eq(plantSpecies.id, plants.speciesId))
   .where(where);
@@ -47,8 +47,8 @@ function estimateFor({ plant, room, species }: PlantRow, context: Awaited<Return
   });
 }
 
-const newTask = (s: Schedule, dueOn: string) => getDb().insert(careTasks)
-  .values({ scheduleId: s.id, plantId: s.plantId, type: s.type, title: titleOf(s), dueOn }).onConflictDoNothing();
+const newTask = (s: Schedule, dueOn: string, assigneeId: string | null = null) => getDb().insert(careTasks)
+  .values({ scheduleId: s.id, plantId: s.plantId, type: s.type, title: titleOf(s), dueOn, assigneeId }).onConflictDoNothing();
 
 /** Brings one plant's schedules and tasks up to date. Safe to run any number of times. */
 async function syncPlant(row: PlantRow, context: Awaited<ReturnType<typeof contextFor>>) {
@@ -87,7 +87,7 @@ async function syncPlant(row: PlantRow, context: Awaited<ReturnType<typeof conte
     if (daysBetween(dueOf(task), today) >= intervalOf(schedule)) {
       const missed = await db.update(careTasks).set({ status: "missed" })
         .where(and(eq(careTasks.id, task.id), eq(careTasks.status, "pending"))).returning({ id: careTasks.id });
-      if (missed.length) await newTask(schedule, today);
+      if (missed.length) await newTask(schedule, today, task.assigneeId);
       continue;
     }
     const delay = schedule.type === "water" ? rainDelay(placement, context.weather) : 0;
@@ -101,16 +101,35 @@ async function syncOwned(userId: string, now: Date) {
   return context;
 }
 
-/** Everything waiting to be done on the user's own plants, earliest first. */
+/** Brings plants other people shared up to date, each on its owner's settings. */
+async function syncShared(shared: Awaited<ReturnType<typeof sharedPlants>>, now: Date) {
+  for (const ownerId of new Set(shared.map((p) => p.ownerId))) {
+    const context = await contextFor(ownerId, now);
+    const ids = shared.filter((p) => p.ownerId === ownerId).map((p) => p.id);
+    for (const row of await plantRows(inArray(plants.id, ids))) await syncPlant(row, context);
+  }
+}
+
+/** Everything waiting on the user's own plants and those shared with them, earliest first. */
 export async function getAgenda(userId: string, now = new Date()) {
   const { today, weather } = await syncOwned(userId, now);
-  const rows = await getDb().select({ task: careTasks, nickname: plants.nickname }).from(careTasks)
+  const shared = await sharedPlants(userId);
+  await syncShared(shared, now);
+  const theirs = new Map(shared.map((p) => [p.id, p]));
+  const mine = eq(plants.ownerId, userId);
+  const rows = await getDb().select({ task: careTasks, nickname: plants.nickname, assignee: user.name }).from(careTasks)
     .innerJoin(plants, eq(plants.id, careTasks.plantId))
-    .where(and(eq(plants.ownerId, userId), eq(careTasks.status, "pending")));
-  const tasks = rows.map(({ task, nickname }) => ({
-    id: task.id, type: task.type, title: task.title, plantId: task.plantId, nickname,
-    due: dueOf(task), daysLate: Math.max(0, daysBetween(dueOf(task), today)),
-  })).sort((a, b) => a.due.localeCompare(b.due) || a.nickname.localeCompare(b.nickname));
+    .leftJoin(user, eq(user.id, careTasks.assigneeId))
+    .where(and(shared.length ? or(mine, inArray(plants.id, [...theirs.keys()])) : mine, eq(careTasks.status, "pending")));
+  const tasks = rows.map(({ task, nickname, assignee }) => {
+    const share = theirs.get(task.plantId);
+    return {
+      id: task.id, type: task.type, title: task.title, plantId: task.plantId, nickname,
+      due: dueOf(task), daysLate: Math.max(0, daysBetween(dueOf(task), today)),
+      sharedBy: share?.ownerName ?? null, canDo: share ? can(share.role, "care") : true,
+      assigneeId: task.assigneeId, assignee,
+    };
+  }).sort((a, b) => a.due.localeCompare(b.due) || a.nickname.localeCompare(b.nickname));
   return { today, weather, tasks };
 }
 export type AgendaTask = Awaited<ReturnType<typeof getAgenda>>["tasks"][number];
@@ -145,7 +164,7 @@ export async function getPlantCare(userId: string, plantId: string, now = new Da
       const task = s.enabled ? tasks.find((t) => t.scheduleId === s.id && t.status === "pending") : undefined;
       return {
         id: s.id, type: s.type, title: titleOf(s), interval: intervalOf(s), manual: s.manualIntervalDays, enabled: s.enabled,
-        task: task ? { id: task.id, due: dueOf(task) } : null,
+        task: task ? { id: task.id, due: dueOf(task), assigneeId: task.assigneeId } : null,
       };
     }),
     history,
@@ -175,7 +194,7 @@ async function finish(userId: string, taskId: string, outcome: "done" | "skipped
     if (!claimed.length) return false;
     if (outcome === "done") await tx.insert(taskCompletions).values({ taskId: task.id, plantId: task.plantId, type: task.type, completedBy: userId, completedAt: now });
     await tx.update(careSchedules).set({ nextDueOn: next }).where(eq(careSchedules.id, schedule.id));
-    await tx.insert(careTasks).values({ scheduleId: schedule.id, plantId: task.plantId, type: task.type, title: titleOf(schedule), dueOn: next });
+    await tx.insert(careTasks).values({ scheduleId: schedule.id, plantId: task.plantId, type: task.type, title: titleOf(schedule), dueOn: next, assigneeId: task.assigneeId });
     return true;
   });
 }

@@ -14,6 +14,7 @@ import { listCases } from "@/server/doctor";
 import { getPlant } from "@/server/plants";
 import { getPreferences } from "@/server/preferences";
 import { requireUser } from "@/server/session";
+import { carers } from "@/server/sharing";
 
 export const metadata = { title: "Plant" };
 
@@ -25,6 +26,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { units, timezone } = await getPreferences(user.id);
   const care = await getPlantCare(user.id, plant.id);
   const cases = await listCases(user.id, plant.id);
+  const people = await carers(plant.id);
   const length = (cm: number | null) => (cm === null ? null : `${fromCm(cm, units)} ${lengthUnit(units)}`);
   const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: timezone });
   const facts: [string, string | null][] = [
@@ -61,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {editable ? <p className="mt-4"><Link href={`/plants/${plant.id}/edit`} className={button.secondary}>Edit details</Link></p> : null}
         </section>
 
-        {care ? <CarePanel plantId={plant.id} care={care} units={units} /> : null}
+        {care ? <CarePanel plantId={plant.id} care={care} units={units} people={people} /> : null}
 
         {can(role, "care") ? (
           <section className={card} aria-labelledby="health">

@@ -5,9 +5,9 @@ import { button, link } from "@/components/ui/styles";
 export const formatDay = (day: string) =>
   new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(day));
 
-type Props = { taskId: string; title: string; detail: string; plant?: { id: string; name: string }; act?: boolean };
+type Props = { taskId: string; title: string; detail: string; plant?: { id: string; name: string }; act?: boolean; children?: React.ReactNode };
 
-export function TaskRow({ taskId, title, detail, plant, act = true }: Props) {
+export function TaskRow({ taskId, title, detail, plant, act = true, children }: Props) {
   const name = plant ? `${title}: ${plant.name}` : title;
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface p-3">
@@ -22,6 +22,7 @@ export function TaskRow({ taskId, title, detail, plant, act = true }: Props) {
           <form action={taskAction.bind(null, taskId, "skip")}><button className={button.secondary} aria-label={`Skip: ${name}`}>Skip</button></form>
         </div>
       ) : null}
+      {children}
     </li>
   );
 }

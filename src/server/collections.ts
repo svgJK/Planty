@@ -3,6 +3,7 @@ import { getDb } from "@/db";
 import { collectionPlants, collections, plants } from "@/db/schema";
 import { isUuid } from "@/lib/ids";
 import type { CollectionInput } from "@/lib/validation";
+import { dropStaleAssignments } from "./access";
 
 export function listCollections(userId: string) {
   return getDb().select({
@@ -48,9 +49,11 @@ export async function removeFromCollection(userId: string, collectionId: string,
   if (!isUuid(plantId) || !(await ownCollection(userId, collectionId))) return;
   await getDb().delete(collectionPlants)
     .where(and(eq(collectionPlants.collectionId, collectionId), eq(collectionPlants.plantId, plantId)));
+  await dropStaleAssignments(userId);
 }
 
 export async function deleteCollection(userId: string, collectionId: string) {
   if (!(await ownCollection(userId, collectionId))) return;
   await getDb().delete(collections).where(eq(collections.id, collectionId));
+  await dropStaleAssignments(userId);
 }

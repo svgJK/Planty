@@ -48,6 +48,7 @@ export default async function Home() {
         <Link href="/plants/new" className={button.primary}>Add a plant</Link>
         <Link href="/plants/rooms" className={button.secondary}>Rooms</Link>
         <Link href="/light" className={button.secondary}>Light meter</Link>
+        <Link href="/share" className={button.secondary}>Care Share</Link>
         <Link href="/notifications" className={button.secondary}>Reminders{unread ? ` (${unread} new)` : ""}</Link>
       </div>
       <Agenda id="due" title="To do today" tasks={due.slice(0, 5)} />

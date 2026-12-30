@@ -38,7 +38,7 @@ export function ActionForm({ action, fields, submit, variant = "primary", childr
     // Remounting on each attempt restores what was typed, selects included.
     <form key={state.attempt} action={run} className="space-y-4" noValidate>
       {state.message ? (
-        <p role="status" className="rounded-control bg-sprout px-3 py-2 font-medium">{state.message}</p>
+        <p role="status" className="rounded-control bg-sprout px-3 py-2 font-medium [overflow-wrap:anywhere]">{state.message}</p>
       ) : null}
       {state.errors?.form ? <p role="alert" className="font-medium text-danger">{state.errors.form}</p> : null}
       {grouped(fields).map(({ group, specs }) => {
